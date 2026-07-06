@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services Directory | Stackly</title>
+  <meta name="description" content="Browse and search all government digital services across different departments.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Services Directory Specific Overrides */
+    .services-hero { padding: 10rem 5% 6rem; text-align: center; background: linear-gradient(to bottom, rgba(15, 23, 42, 0.9), rgba(2, 6, 23, 0.95)), url('images/page_header_bg.webp'); background-size: cover; background-position: center; position: relative; overflow: hidden; }
+    .services-hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(5, 150, 105, 0.05) 0%, transparent 60%); pointer-events: none; z-index: 0; }
+    .services-hero-inner { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .services-hero h1 { font-size: 3.5rem; margin-bottom: 1.5rem; }
+    .services-hero p { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 3rem; }
+    
+    .large-search-box { display: flex; align-items: center; background: rgba(255,255,255,0.05); border: 2px solid var(--glass-border); border-radius: 99px; padding: 0.5rem 0.5rem 0.5rem 1.5rem; transition: var(--transition); box-shadow: var(--glass-shadow); }
+    .large-search-box:focus-within { border-color: var(--primary); background: rgba(255,255,255,0.1); }
+    .large-search-box svg { color: var(--text-secondary); width: 24px; height: 24px; }
+    .large-search-box input { flex: 1; background: transparent; border: none; color: var(--text-main); font-size: 1.1rem; padding: 1rem; outline: none; }
+    .large-search-box button { background: var(--primary); color: #FFF; border: none; padding: 1rem 2rem; border-radius: 99px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: var(--transition); }
+    .large-search-box button:hover { background: var(--primary-hover); transform: translateX(2px); }
+    
+    .search-tags { display: flex; gap: 0.75rem; justify-content: flex-start; flex-wrap: nowrap; margin-top: 2rem; }
+    @media (max-width: 768px) {
+      .search-tags { justify-content: center; flex-wrap: wrap; }
+    }
+    .search-tags span { color: var(--text-secondary); font-size: 0.9rem; margin-right: 0.5rem; align-self: center; }
+    .tag { padding: 0.4rem 1rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 99px; font-size: 0.85rem; color: var(--text-main); text-decoration: none; transition: var(--transition); }
+    .tag:hover { background: rgba(255,255,255,0.1); border-color: var(--primary); color: var(--primary); }
+
+    @media (max-width: 768px) {
+      .services-hero { padding: 7rem 1rem 3rem; }
+      .services-hero h1 { font-size: 2rem; }
+      .services-hero p { font-size: 0.95rem; margin-bottom: 2rem; }
+      .large-search-box { flex-direction: column; border-radius: 16px; padding: 0.75rem; gap: 0.5rem; }
+      .large-search-box svg { display: none; }
+      .large-search-box input { width: 100%; padding: 0.75rem; font-size: 1rem; }
+      .large-search-box button { width: 100%; border-radius: 12px; padding: 0.85rem; text-align: center; }
+      .all-services-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .services-hero h1 { font-size: 1.6rem; }
+      .large-search-box input { font-size: 0.9rem; }
+    }
+
+    .category-nav { display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 1rem; margin-bottom: 3rem; scrollbar-width: none; }
+    .category-nav::-webkit-scrollbar { display: none; }
+    .cat-pill { padding: 0.8rem 1.5rem; background: var(--bg-dark); border: 1px solid var(--glass-border); border-radius: 99px; white-space: nowrap; font-weight: 500; cursor: pointer; transition: var(--transition); color: var(--text-secondary); }
+    .cat-pill.active { background: var(--primary); color: #FFF; border-color: var(--primary); }
+    .cat-pill:hover:not(.active) { background: rgba(255,255,255,0.05); border-color: var(--text-secondary); color: var(--text-main); }
+
+    .all-services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+    .service-list-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 16px; padding: 1.5rem; display: flex; gap: 1.5rem; align-items: flex-start; transition: var(--transition); text-decoration: none; }
+    .service-list-card:hover { transform: translateY(-3px); border-color: var(--primary); background: rgba(255,255,255,0.03); }
+    .sl-icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(5, 150, 105, 0.1); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .sl-content h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-main); }
+    .sl-content p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.5; }
+    .sl-dept { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--secondary); font-weight: 600; }
+  </style>
+</head>
+<body>
+  
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner container">
+      <a href="index.html" class="nav-logo" aria-label="Stackly Home">
+        <img src="stackly_all_green.webp" alt="Stackly Logo" style="height: 32px; width: auto; border-radius: 4px;">
+      </a>
+      <ul class="nav-menu" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="track.html">Track Application</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="tel:+919442212345" class="nav-phone">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 15v1.72z"/>
+        </svg>
+        <div class="nav-phone-text">
+          <span>Citizen Helpline</span>
+          <strong>+91 94422 12345</strong>
+        </div>
+      </a>
+      <div class="nav-login-btn-wrap">
+        <a href="login.html" class="nav-login-btn transparent" >Sign In</a>
+        <a href="register.html" class="nav-login-btn primary" >Create Account</a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle mobile menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="mobile-menu-inner">
+      <div class="mobile-menu-header">
+        <a href="index.html" class="nav-logo">
+          <img src="stackly_all_green.webp" alt="Stackly Logo" style="height: 70px; width: auto; border-radius: 4px;">
+        </a>
+        <button class="mobile-menu-close" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="mobile-nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="track.html">Track Application</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="mobile-login-wrap">
+        <a href="login.html" class="mobile-login-btn">Sign In</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- SERVICES HERO -->
+    <section class="services-hero">
+      <div class="services-hero-inner" data-anim="fade-up">
+        <div>
+          <h1>Find Government <span class="text-gradient">Services</span></h1>
+          <p>Access over 1,200 digitized services from across all state and central departments in one unified portal.</p>
+          
+          <form class="large-search-box" data-custom-validation="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" placeholder="E.g., Renew Driving License, Property Tax, Birth Certificate...">
+            <button type="submit">Search</button>
+          </form>
+
+          <div class="search-tags">
+            <span>Popular:</span>
+            <button class="tag" type="button" onclick="triggerPopularSearch('Driving License')" style="cursor:pointer;">Driving License</button>
+            <button class="tag" type="button" onclick="triggerPopularSearch('Property Tax')" style="cursor:pointer;">Property Tax</button>
+            <button class="tag" type="button" onclick="triggerPopularSearch('Passport')" style="cursor:pointer;">Passport</button>
+          </div>
+
+        </div>
+        <div class="page-hero-image-wrap">
+          <img src="images/digital_identity_news.webp" alt="Services Directory Illustration" class="page-hero-image">
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="padding: 4rem 1.5rem 8rem;">
+      <div class="category-nav" data-anim="fade-up">
+        <button class="cat-pill active" data-category="all">All Services</button>
+        <button class="cat-pill" data-category="identity">Identity & Passports</button>
+        <button class="cat-pill" data-category="taxes">Taxes & Revenue</button>
+        <button class="cat-pill" data-category="transport">Transport & Vehicles</button>
+        <button class="cat-pill" data-category="health">Health & Welfare</button>
+        <button class="cat-pill" data-category="business">Business & Trade</button>
+        <button class="cat-pill" data-category="education">Education & Skills</button>
+      </div>
+
+      <div class="services-highlights" data-anim="fade-up" data-delay="100" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+        <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 1.5rem;">
+          <span style="display: block; font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.75rem;">Fastest online</span>
+          <h3 style="font-size: 1.3rem; margin-bottom: 0.75rem;">1200+ services</h3>
+          <p style="color: var(--text-secondary); line-height: 1.6;">Browse all major citizen services in one place and apply instantly with digital workflows.</p>
+        </div>
+        <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 1.5rem;">
+          <span style="display: block; font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.75rem;">Available now</span>
+          <h3 style="font-size: 1.3rem; margin-bottom: 0.75rem;">Instant e-certificates</h3>
+          <p style="color: var(--text-secondary); line-height: 1.6;">Download completed documents immediately from your dashboard after approval.</p>
+        </div>
+        <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 1.5rem;">
+          <span style="display: block; font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.75rem;">Verified safe</span>
+          <h3 style="font-size: 1.3rem; margin-bottom: 0.75rem;">Secure digital filing</h3>
+          <p style="color: var(--text-secondary); line-height: 1.6;">Your application data travels through government-grade encryption and authenticated channels.</p>
+        </div>
+      </div>
+
+
+
+      <div class="all-services-grid">
+        <!-- New Service Card -->
+        <a href="404.html" class="service-list-card" data-category="business" data-anim="fade-up" data-delay="50">
+          <div class="sl-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          </div>
+          <div class="sl-content">
+            <div class="sl-dept">Ministry of Corporate Affairs</div>
+            <h3>New Business Registration</h3>
+            <p>Register a new company, LLC, or partnership firm entirely online.</p>
+          </div>
+        </a>
+
+        <!-- Card 1 -->
+        <a href="404.html" class="service-list-card" data-category="identity" data-anim="fade-up" data-delay="100">
+          <div class="sl-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          </div>
+          <div class="sl-content">
+            <div class="sl-dept">Ministry of External Affairs</div>
+            <h3>Passport Application / Renewal</h3>
+            <p>Apply for a new passport, renew an expiring one, or update your address.</p>
+          </div>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="404.html" class="service-list-card" data-category="transport" data-anim="fade-up" data-delay="150">
+          <div class="sl-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>
+          </div>
+          <div class="sl-content">
+            <div class="sl-dept">Department of Transport</div>
+            <h3>Driving License Renewal</h3>
+            <p>Renew your driving license online without visiting the RTO office.</p>
+          </div>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="404.html" class="service-list-card" data-category="taxes" data-anim="fade-up" data-delay="200">
+          <div class="sl-icon" style="color: var(--secondary); background: rgba(217, 119, 6, 0.1);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          </div>
+          <div class="sl-content">
+            <div class="sl-dept">Income Tax Department</div>
+            <h3>File Income Tax Returns (ITR)</h3>
+            <p>File your personal or business taxes for the current assessment year.</p>
+          </div>
+        </a>
+
+        <!-- Card 4 -->
+        <a href="404.html" class="service-list-card" data-category="health" data-anim="fade-up" data-delay="250">
+          <div class="sl-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+          </div>
+          <div class="sl-content">
+            <div class="sl-dept">Ministry of Health</div>
+            <h3>Health Insurance Scheme</h3>
+            <p>Register for the national health scheme to get free coverage up to 5 Lakhs.</p>
+          </div>
+        </a>
+        
+        <!-- Card 5 -->
+        <a href="404.html" class="service-list-card" data-category="taxes" data-anim="fade-up" data-delay="300">
+          <div class="sl-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          </div>
+          <div class="sl-content">
+            <div class="sl-dept">Municipal Corporation</div>
+            <h3>Property Tax Payment</h3>
+            <p>Pay your municipal property taxes securely and download receipts.</p>
+          </div>
+        </a>
+        
+        <!-- Card 6 -->
+        <a href="404.html" class="service-list-card" data-category="business" data-anim="fade-up" data-delay="350">
+          <div class="sl-icon" style="color: var(--secondary); background: rgba(217, 119, 6, 0.1);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+          </div>
+          <div class="sl-content">
+            <div class="sl-dept">Ministry of Commerce</div>
+            <h3>Business Incorporation</h3>
+            <p>Register a new private limited company or LLP through the single window clearance.</p>
+          </div>
+        </a>
+
+        <!-- Card 7 -->
+        <a href="404.html" class="service-list-card" data-category="education" data-anim="fade-up" data-delay="400">
+          <div class="sl-icon" style="color: #f59e0b; background: rgba(245, 158, 11, 0.1);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+          </div>
+          <div class="sl-content">
+            <div class="sl-dept">Ministry of Education</div>
+            <h3>Scholarship Application</h3>
+            <p>Apply for merit-based and need-based scholarships for higher education and skill development programs.</p>
+          </div>
+        </a>
+
+        <!-- Card 8 -->
+        <a href="404.html" class="service-list-card" data-category="taxes" data-anim="fade-up" data-delay="450">
+          <div class="sl-icon" style="color: #0ea5e9; background: rgba(14, 165, 233, 0.1);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline><line x1="10" y1="14" x2="14" y2="14"></line><line x1="10" y1="18" x2="14" y2="18"></line></svg>
+          </div>
+          <div class="sl-content">
+            <div class="sl-dept">Utility Services Board</div>
+            <h3>Water & Electricity Bill Payment</h3>
+            <p>Pay your monthly water and electricity bills online with instant digital receipts and payment history.</p>
+          </div>
+        </a>
+      </div>
+      
+      <div style="text-align: center; margin-top: 4rem;">
+        <button class="btn-secondary" onclick="window.location.href='404.html'">Load More Services</button>
+      </div>
+    </section>
+
+    <!-- HOW TO APPLY SECTION -->
+    <section class="container" style="padding: 2rem 1.5rem 6rem;">
+      <div style="margin-bottom: 4rem; border-radius: 24px; overflow: hidden; border: 1px solid var(--glass-border); max-height: 400px; display: flex; align-items: center; justify-content: center;" data-anim="fade-up">
+        <img src="images/services_tablet.webp" alt="Citizens using Stackly Services" style="width: 100%; object-fit: cover;">
+      </div>
+
+      <div class="section-header text-center" data-anim="fade-up">
+        <h2>How to <span class="text-gradient">Apply Online</span></h2>
+        <p>Follow these simple steps to access any government service from the comfort of your home.</p>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 3rem;">
+        <div class="glass-panel" data-anim="fade-up" data-delay="100" style="padding: 2rem; text-align: center; border-radius: 16px;">
+          <div style="width: 64px; height: 64px; background: rgba(79, 70, 229,0.1); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 1.5rem;">1</div>
+          <h3 style="margin-bottom: 1rem;">Register / Login</h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">Create a secure Stackly account using your mobile number or Aadhaar. Verify via OTP to gain access.</p>
+        </div>
+        
+        <div class="glass-panel" data-anim="fade-up" data-delay="200" style="padding: 2rem; text-align: center; border-radius: 16px;">
+          <div style="width: 64px; height: 64px; background: rgba(79, 70, 229,0.1); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 1.5rem;">2</div>
+          <h3 style="margin-bottom: 1rem;">Select Service</h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">Search our directory for the service you need. Read the prerequisites and click 'Apply Now'.</p>
+        </div>
+        
+        <div class="glass-panel" data-anim="fade-up" data-delay="300" style="padding: 2rem; text-align: center; border-radius: 16px;">
+          <div style="width: 64px; height: 64px; background: rgba(79, 70, 229,0.1); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 1.5rem;">3</div>
+          <h3 style="margin-bottom: 1rem;">Upload Documents</h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">Fill out the digital form and securely upload scanned copies of any requested documents directly from your DigiLocker.</p>
+        </div>
+        
+        <div class="glass-panel" data-anim="fade-up" data-delay="400" style="padding: 2rem; text-align: center; border-radius: 16px;">
+          <div style="width: 64px; height: 64px; background: rgba(79, 70, 229,0.1); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 1.5rem;">4</div>
+          <h3 style="margin-bottom: 1rem;">Track Status</h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">Pay any required fees online. Receive a unique Application ID to track your progress in real-time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES FAQ SECTION -->
+    <section class="container" style="padding: 2rem 1.5rem 8rem;">
+      <div class="section-header text-center" data-anim="fade-up">
+        <h2>Services <span class="text-gradient">FAQ</span></h2>
+        <p>Common questions about using the Stackly services portal.</p>
+      </div>
+      
+      <div style="max-width: 800px; margin: 3rem auto 0; display: flex; flex-direction: column; gap: 1rem;" data-anim="fade-up">
+        
+        <div class="glass-panel" style="padding: 1.5rem; border-radius: 12px; border: 1px solid var(--glass-border);">
+          <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-main);">Do I need to visit a physical office?</h4>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">For over 90% of our listed services, the entire process is fully digital. Only specific services (like biometric updates) require a brief visit to an authorized center.</p>
+        </div>
+        
+        <div class="glass-panel" style="padding: 1.5rem; border-radius: 12px; border: 1px solid var(--glass-border);">
+          <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-main);">How do I pay service fees?</h4>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">You can securely pay online using UPI, Credit/Debit Cards, or Net Banking at the final step of your application submission.</p>
+        </div>
+        
+        <div class="glass-panel" style="padding: 1.5rem; border-radius: 12px; border: 1px solid var(--glass-border);">
+          <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-main);">Can I apply for someone else?</h4>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">Yes, registered users can act as representatives for family members, provided they can upload the necessary consent and identity documents.</p>
+        </div>
+
+      </div>
+    </section>
+    <!-- DIGITAL BENEFITS SECTION -->
+    <section class="container" style="padding: 4rem 1.5rem 8rem;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 4rem; align-items: center;" data-anim="fade-up">
+        
+        <!-- Image Side -->
+        <div style="border-radius: 24px; overflow: hidden; border: 1px solid var(--glass-border); position: relative;">
+          <img src="images/services_certificate.webp" alt="Digital e-Governance Certificate" style="width: 100%; height: 100%; object-fit: cover;">
+          <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(0deg, rgba(0,0,0,0.8), transparent); padding: 2rem; color: white;">
+            <h4 style="color: white; margin-bottom: 0.5rem; font-size: 1.2rem;">Instant Certificates</h4>
+            <p style="font-size: 0.9rem; opacity: 0.9;">Download legally valid documents instantly to your smartphone.</p>
+          </div>
+        </div>
+        
+        <!-- Content Side -->
+        <div>
+          <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Why Choose <span class="text-gradient">Digital Services?</span></h2>
+          <p style="color: var(--text-secondary); font-size: 1.1rem; line-height: 1.7; margin-bottom: 2rem;">Stackly is designed to cut through red tape, saving you time and effort while maintaining the highest levels of security and transparency.</p>
+          
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 1.5rem;">
+            <li style="display: flex; gap: 1rem; align-items: flex-start;">
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: rgba(79, 70, 229, 0.1); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              </div>
+              <div>
+                <h4 style="margin-bottom: 0.25rem;">Zero Paperwork</h4>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">Direct integration with DigiLocker means you never have to carry physical documents.</p>
+              </div>
+            </li>
+            
+            <li style="display: flex; gap: 1rem; align-items: flex-start;">
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: rgba(79, 70, 229, 0.1); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </div>
+              <div>
+                <h4 style="margin-bottom: 0.25rem;">24/7 Availability</h4>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">Apply for services, pay fees, and track status at any time of day, even on holidays.</p>
+              </div>
+            </li>
+            
+            <li style="display: flex; gap: 1rem; align-items: flex-start;">
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: rgba(79, 70, 229, 0.1); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </div>
+              <div>
+                <h4 style="margin-bottom: 0.25rem;">Bank-Grade Security</h4>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">Your personal data is encrypted and securely stored on sovereign government servers.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <img src="stackly_all_green.webp" alt="Stackly Logo" style="height: 100px; width: auto; border-radius: 4px;">
+          </a>
+          <p class="footer-desc">Empowering citizens through transparent, accessible, and digital government services.</p>
+          <div class="footer-social">
+            <a href="404.html" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="404.html" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+            <a href="404.html" aria-label="Twitter (X)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16zM4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg></a>
+            <a href="404.html" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="track.html">Track Application</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="404.html">Help Center</a></li>
+            <li><a href="404.html">Community Forum</a></li>
+            <li><a href="404.html">Report an Issue</a></li>
+            <li><a href="404.html">Live Chat</a></li>
+            <li><a href="404.html">FAQs</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>Email: <a href="mailto:support@stackly.gov" style="color: inherit; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">support@stackly.gov</a></p>
+          <p>Helpline: <a href="tel:+919442212345" style="color: inherit; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">+91 94422 12345</a></p>
+          <p>Address: MMR Complex, Chinna Thirupathi, near Chinna Muniyappan Kovil, Salem, Tamil Nadu 636008</p>
+          <p>Mon - Fri, 9:00 AM to 6:00 PM</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="404.html">Privacy Policy</a>
+          <a href="404.html">Terms of Use</a>
+          <a href="404.html">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchForm = document.querySelector('.large-search-box');
+      
+      window.triggerPopularSearch = function(query) {
+        const inp = document.querySelector('.large-search-box input');
+        if (inp) {
+          inp.value = query;
+          const allBtn = document.querySelector('.cat-pill[data-category="all"]');
+          if (allBtn) {
+            allBtn.click();
+          } else {
+            activeCategory = 'all';
+          }
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+          document.querySelector('.category-nav')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+
+      const pills = document.querySelectorAll('.cat-pill');
+      const cards = document.querySelectorAll('.service-list-card');
+      const searchInput = document.querySelector('.large-search-box input');
+
+      let activeCategory = 'all';
+      let searchQuery = '';
+
+      const highlightsSection = document.querySelector('.services-highlights');
+
+      function filterServices() {
+        if (highlightsSection) {
+          if (activeCategory === 'all' && searchQuery === '') {
+            highlightsSection.style.display = 'grid';
+          } else {
+            highlightsSection.style.display = 'none';
+          }
+        }
+
+        cards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          const title = card.querySelector('h3').textContent.toLowerCase();
+          const desc = card.querySelector('p').textContent.toLowerCase();
+          const dept = card.querySelector('.sl-dept').textContent.toLowerCase();
+
+          const matchesCategory = (activeCategory === 'all' || category.includes(activeCategory));
+          const matchesSearch = (title.includes(searchQuery) || desc.includes(searchQuery) || dept.includes(searchQuery));
+
+          if (matchesCategory && matchesSearch) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      }
+
+      pills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          pills.forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          activeCategory = pill.getAttribute('data-category');
+          filterServices();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value.toLowerCase().trim();
+          filterServices();
+        });
+      }
+
+      if (searchForm) {
+        searchForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (searchInput) {
+            searchQuery = searchInput.value.toLowerCase().trim();
+            filterServices();
+            document.querySelector('.category-nav')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

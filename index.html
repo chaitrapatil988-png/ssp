@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stackly | Seamless Citizen Services</title>
+  <meta name="description" content="Access all government services in one place. Apply for passports, pay taxes, and track applications with real-time updates.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css?v=6">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner container">
+      <a href="index.html" class="nav-logo" aria-label="Stackly Home">
+        <img src="stackly_all_green.webp" alt="Stackly Logo" style="height: 32px; width: auto; border-radius: 4px;">
+      </a>
+      <ul class="nav-menu" role="list">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="track.html">Track Application</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="tel:+919442212345" class="nav-phone">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 15v1.92z"/>
+        </svg>
+        <div class="nav-phone-text">
+          <span>Citizen Helpline</span>
+          <strong>+91 94422 12345</strong>
+        </div>
+      </a>
+      <div class="nav-login-btn-wrap">
+        <a href="login.html" class="nav-login-btn transparent" >Sign In</a>
+        <a href="register.html" class="nav-login-btn primary" >Create Account</a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle mobile menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ══════════════════════════════════════════════════
+         HERO SECTION — Premium Professional
+    ══════════════════════════════════════════════════ -->
+    <section class="h-hero" id="hero">
+      <!-- Animated BG -->
+      <div class="h-hero__bg">
+        <div class="h-hero__slide bg-1 active"></div>
+        <div class="h-hero__slide bg-2"></div>
+        <div class="h-hero__slide bg-3"></div>
+        <div class="h-hero__overlay"></div>
+        <!-- Decorative blobs -->
+        <div class="h-blob h-blob--1"></div>
+        <div class="h-blob h-blob--2"></div>
+        <div class="h-blob h-blob--3"></div>
+        <!-- Grid pattern -->
+        <div class="h-grid-pattern"></div>
+      </div>
+
+      <div class="container h-hero__inner">
+        <!-- LEFT CONTENT -->
+        <div class="h-hero__content">
+          <!-- Trust badge -->
+          <div class="h-trust-badge" data-anim="fade-up" data-delay="0">
+            <span class="h-trust-dot"></span>
+            <span>Trusted by 50M+ Citizens Across India</span>
+          </div>
+
+          <h1 class="h-hero__title" data-anim="fade-up" data-delay="100">
+            One Portal.<br>
+            <span class="h-gradient-text">All Government</span><br>
+            Services.
+          </h1>
+
+          <p class="h-hero__subtitle" data-anim="fade-up" data-delay="200">
+            Apply for passports, file taxes, access health records, and track applications — all from a single secure, unified platform designed for every Indian citizen.
+          </p>
+
+          <!-- Search / Quick Action -->
+          <form class="h-search-bar" data-anim="fade-up" data-delay="300" onsubmit="event.preventDefault(); if(document.getElementById('hero-search').value.trim()) { window.location.href='404.html'; } else { alert('Please enter a service name or select one.'); }">
+            <div class="h-search-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <input type="text" id="hero-search" placeholder="Search for a service, department, or scheme..." class="h-search-input">
+            <button type="submit" class="h-search-btn" id="find-service-btn" style="border:none; cursor:pointer;">Find Service</button>
+          </form>
+
+          <!-- Popular searches -->
+          <div class="h-popular-tags" data-anim="fade-up" data-delay="400">
+            <span class="h-popular-label">Popular:</span>
+            <a href="404.html" class="h-tag">Passport Renewal</a>
+            <a href="404.html" class="h-tag">Income Tax</a>
+            <a href="404.html" class="h-tag">Driving License</a>
+            <a href="404.html" class="h-tag">DigiLocker</a>
+          </div>
+          <script>
+            document.addEventListener('DOMContentLoaded', () => {
+              const searchInput = document.getElementById('hero-search');
+              const tags = document.querySelectorAll('.h-popular-tags .h-tag');
+              const findServiceBtn = document.getElementById('find-service-btn');
+              
+              function updateTagHighlight(value) {
+                const query = value.toLowerCase().trim();
+                tags.forEach(t => {
+                  if (t.textContent.trim().toLowerCase() === query) {
+                    t.classList.add('selected');
+                  } else {
+                    t.classList.remove('selected');
+                  }
+                });
+              }
+
+              tags.forEach(tag => {
+                tag.addEventListener('click', (e) => {
+                  if (searchInput) {
+                    searchInput.value = tag.textContent.trim();
+                    updateTagHighlight(searchInput.value);
+                  }
+                  // We let the default action happen so it navigates to 404.html
+                });
+              });
+
+              if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                  updateTagHighlight(e.target.value);
+                });
+              }
+
+              // findServiceBtn handled by form onsubmit
+            });
+          </script>
+
+          <!-- Stats Row -->
+          <div class="h-hero__stats">
+            <div class="h-stat">
+              <span class="h-stat__num">50M+</span>
+              <span class="h-stat__label">Active Citizens</span>
+            </div>
+            <div class="h-stat-divider"></div>
+            <div class="h-stat">
+              <span class="h-stat__num">1,200+</span>
+              <span class="h-stat__label">Digital Services</span>
+            </div>
+            <div class="h-stat-divider"></div>
+            <div class="h-stat">
+              <span class="h-stat__num">98%</span>
+              <span class="h-stat__label">Uptime SLA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT WIDGETS -->
+        <div class="h-hero__widgets">
+
+          <!-- Application Tracker Widget -->
+          <div class="h-widget h-widget--tracker">
+            <div class="h-widget__head">
+              <div class="h-widget__title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Application Status
+              </div>
+              <span class="h-status-badge">In Progress</span>
+            </div>
+            <div class="h-app-id">Passport Renewal · #APP-2026-48291</div>
+            <div class="h-timeline">
+              <div class="h-timeline__step done">
+                <div class="h-timeline__dot"></div>
+                <div class="h-timeline__info">
+                  <strong>Submitted</strong>
+                  <span>Oct 12, 2026</span>
+                </div>
+              </div>
+              <div class="h-timeline__line done"></div>
+              <div class="h-timeline__step done">
+                <div class="h-timeline__dot"></div>
+                <div class="h-timeline__info">
+                  <strong>Verified</strong>
+                  <span>Oct 14, 2026</span>
+                </div>
+              </div>
+              <div class="h-timeline__line"></div>
+              <div class="h-timeline__step active">
+                <div class="h-timeline__dot"></div>
+                <div class="h-timeline__info">
+                  <strong>Processing</strong>
+                  <span>In Progress</span>
+                </div>
+              </div>
+              <div class="h-timeline__line"></div>
+              <div class="h-timeline__step">
+                <div class="h-timeline__dot"></div>
+                <div class="h-timeline__info">
+                  <strong>Dispatched</strong>
+                  <span>Oct 20, 2026</span>
+                </div>
+              </div>
+            </div>
+            <div class="h-widget__progress">
+              <div class="h-widget__progress-bar" style="width: 65%;"></div>
+            </div>
+            <a href="track.html" class="h-widget__action">Track Full Status →</a>
+          </div>
+
+          <!-- Reviews Trust Widget -->
+          <div class="h-widget h-widget--reviews">
+            <div class="h-widget__avatars">
+              <div class="h-avatar" style="background: var(--secondary)">AJ</div>
+              <div class="h-avatar" style="background: var(--primary)">SR</div>
+              <div class="h-avatar" style="background: var(--accent); color: #1a1000;">MK</div>
+              <div class="h-avatar h-avatar--count">+</div>
+            </div>
+            <div class="h-widget__rating">
+              <span class="h-rating-score">4.9</span>
+              <div class="h-rating-stars">★★★★★</div>
+            </div>
+            <p class="h-widget__reviews-text">Over <strong>10 Million</strong> citizens trust Stackly</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="h-scroll-indicator">
+        <div class="h-scroll-dot"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         LIVE STATUS BAR
+    ══════════════════════════════════════════════════ -->
+    <div class="h-status-bar">
+      <div class="container h-status-bar__inner">
+        <div class="h-live-pill">
+          <div class="h-live-dot"></div>
+          <span>All Systems Operational</span>
+        </div>
+        <div class="h-status-stats">
+          <div class="h-status-stat">
+            <span class="stat-counter h-counter" data-target="154203">0</span>
+            <span>Applications Today</span>
+          </div>
+          <div class="h-status-divider"></div>
+          <div class="h-status-stat">
+            <span class="stat-counter h-counter" data-target="98" data-suffix="%">0</span>
+            <span>System Uptime</span>
+          </div>
+          <div class="h-status-divider"></div>
+          <div class="h-status-stat">
+            <span class="stat-counter h-counter" data-target="42" data-suffix="M+">0</span>
+            <span>Active Citizens</span>
+          </div>
+          <div class="h-status-divider"></div>
+          <div class="h-status-stat">
+            <span class="stat-counter h-counter" data-target="1200" data-suffix="+">0</span>
+            <span>Services Available</span>
+          </div>
+        </div>
+        <div class="h-status-cta">
+          <a href="404.html" class="h-status-link">Browse All Services →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         KEY SERVICES GRID
+    ══════════════════════════════════════════════════ -->
+    <section class="h-services" id="services">
+      <div class="h-services__bg"></div>
+      <div class="container">
+        <div class="h-section-header" data-anim="fade-up">
+          <div class="h-section-badge">Our Services</div>
+          <h2>Key Government <span class="h-gradient-text">Services</span></h2>
+          <p>Explore the most frequently accessed digital services tailored for you.</p>
+        </div>
+        <div class="h-services__grid">
+
+        <div class="h-service-card" data-anim="fade-up" data-delay="50" style="--card-color: #6366f1;">
+          <div class="h-service-card__icon" style="background: rgba(99,102,241,0.12);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <h3>Identity &amp; Passports</h3>
+          <p>Apply for, renew, or update your national ID, passport, and driving licenses easily.</p>
+          <a href="404.html" class="h-service-card__arrow">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <div class="h-service-card__tag">48 Services</div>
+        </div>
+
+        <div class="h-service-card" data-anim="fade-up" data-delay="100" style="--card-color: #0ea5e9;">
+          <div class="h-service-card__icon" style="background: rgba(14,165,233,0.12);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3>Taxes &amp; Revenue</h3>
+          <p>File returns, pay property taxes, and manage all your revenue-related duties.</p>
+          <a href="404.html" class="h-service-card__arrow">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <div class="h-service-card__tag">32 Services</div>
+        </div>
+
+        <div class="h-service-card" data-anim="fade-up" data-delay="150" style="--card-color: #10b981;">
+          <div class="h-service-card__icon" style="background: rgba(16,185,129,0.12);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h3>Health &amp; Welfare</h3>
+          <p>Access healthcare schemes, book appointments, and apply for social welfare.</p>
+          <a href="404.html" class="h-service-card__arrow">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <div class="h-service-card__tag">56 Services</div>
+        </div>
+
+        <div class="h-service-card" data-anim="fade-up" data-delay="200" style="--card-color: #f59e0b;">
+          <div class="h-service-card__icon" style="background: rgba(245,158,11,0.12);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3>Housing &amp; Property</h3>
+          <p>Register deeds, apply for affordable housing, and view property records.</p>
+          <a href="404.html" class="h-service-card__arrow">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <div class="h-service-card__tag">29 Services</div>
+        </div>
+
+        <div class="h-service-card" data-anim="fade-up" data-delay="250" style="--card-color: #8b5cf6;">
+          <div class="h-service-card__icon" style="background: rgba(139,92,246,0.12);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>Business &amp; Corporate</h3>
+          <p>MSME registration, startup funding, company incorporation and trade services.</p>
+          <a href="404.html" class="h-service-card__arrow">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <div class="h-service-card__tag">41 Services</div>
+        </div>
+
+        <div class="h-service-card" data-anim="fade-up" data-delay="300" style="--card-color: #ef4444;">
+          <div class="h-service-card__icon" style="background: rgba(239,68,68,0.12);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <h3>Education &amp; Skills</h3>
+          <p>National scholarships, degree verification, Skill India certifications and loans.</p>
+          <a href="404.html" class="h-service-card__arrow">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <div class="h-service-card__tag">38 Services</div>
+        </div>
+
+        <div class="h-service-card" data-anim="fade-up" data-delay="350" style="--card-color: #06b6d4;">
+          <div class="h-service-card__icon" style="background: rgba(6,182,212,0.12);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3>Law &amp; Justice</h3>
+          <p>e-Court case status, FIR registration, Police Clearance Certificate and legal aid.</p>
+          <a href="404.html" class="h-service-card__arrow">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <div class="h-service-card__tag">22 Services</div>
+        </div>
+
+        <div class="h-service-card" data-anim="fade-up" data-delay="400" style="--card-color: #ec4899;">
+          <div class="h-service-card__icon" style="background: rgba(236,72,153,0.12);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>
+          </div>
+          <h3>Explore All 1,200+ Services</h3>
+          <p>View the complete directory of digital government services.</p>
+          <a href="404.html" class="h-service-card__arrow">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <div class="h-service-card__tag">1200+ Services</div>
+        </div>
+
+      </div>
+    </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         HOW IT WORKS
+    ══════════════════════════════════════════════════ -->
+    <section class="h-hiw" id="how-it-works">
+      <div class="h-hiw__bg"></div>
+      <div class="container">
+        <div class="h-section-header text-center" data-anim="fade-up">
+          <div class="h-section-badge">Simple Process</div>
+          <h2>Seamless Process, <span class="h-gradient-text">Zero Hassle</span></h2>
+          <p>Getting government services has never been this easy. Done in three simple steps.</p>
+        </div>
+        <div class="h-hiw__steps">
+          <div class="h-hiw__step" data-anim="fade-up" data-delay="100">
+            <div class="h-hiw__step-num">01</div>
+            <div class="h-hiw__step-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3>Create Account</h3>
+            <p>Sign up once to access all government portals securely with unified digital authentication.</p>
+          </div>
+          <div class="h-hiw__connector" data-anim="fade-up" data-delay="150">
+            <svg width="40" height="16" viewBox="0 0 40 16" fill="none"><path d="M0 8 H34 M28 2 L40 8 L28 14" stroke="rgba(99,102,241,0.4)" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="h-hiw__step" data-anim="fade-up" data-delay="200">
+            <div class="h-hiw__step-num">02</div>
+            <div class="h-hiw__step-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            </div>
+            <h3>Apply Online</h3>
+            <p>Fill out digitized forms, upload necessary documents, and pay fees instantly — paperless.</p>
+          </div>
+          <div class="h-hiw__connector" data-anim="fade-up" data-delay="250">
+            <svg width="40" height="16" viewBox="0 0 40 16" fill="none"><path d="M0 8 H34 M28 2 L40 8 L28 14" stroke="rgba(99,102,241,0.4)" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="h-hiw__step" data-anim="fade-up" data-delay="300">
+            <div class="h-hiw__step-num">03</div>
+            <div class="h-hiw__step-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h3>Track &amp; Receive</h3>
+            <p>Monitor real-time progress via your dashboard and receive digital certificates securely.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         UPCOMING DEADLINES
+    ══════════════════════════════════════════════════ -->
+    <section class="h-deadlines container" id="deadlines">
+      <div class="h-section-header" data-anim="fade-up">
+        <div class="h-section-badge">Important Dates</div>
+        <h2>Upcoming <span class="h-gradient-text">Deadlines</span></h2>
+        <p>Don't miss out on important filing dates and registration deadlines.</p>
+      </div>
+      <div class="h-deadlines__grid">
+        <div class="h-deadline-card h-deadline-card--warn" data-anim="fade-up" data-delay="100">
+          <div class="h-deadline-card__date">
+            <span class="h-deadline-month">JUL</span>
+            <span class="h-deadline-day">15</span>
+            <span class="h-deadline-year">2026</span>
+          </div>
+          <div class="h-deadline-card__body">
+            <div class="h-deadline-urgent">Upcoming</div>
+            <h3>Income Tax Return Filing</h3>
+            <p>File your personal income tax returns for FY 2025-2026 without late fees.</p>
+            <a href="404.html" class="h-deadline-action">File Now →</a>
+          </div>
+        </div>
+        <div class="h-deadline-card h-deadline-card--info" data-anim="fade-up" data-delay="200">
+          <div class="h-deadline-card__date">
+            <span class="h-deadline-month">JUL</span>
+            <span class="h-deadline-day">31</span>
+            <span class="h-deadline-year">2026</span>
+          </div>
+          <div class="h-deadline-card__body">
+            <div class="h-deadline-urgent h-deadline-urgent--info">Discount Closing</div>
+            <h3>Property Tax Early Bird</h3>
+            <p>Last date to avail the 5% early bird discount on annual property tax payments.</p>
+            <a href="404.html" class="h-deadline-action">Pay Property Tax →</a>
+          </div>
+        </div>
+        <div class="h-deadline-card h-deadline-card--danger" data-anim="fade-up" data-delay="300">
+          <div class="h-deadline-card__date">
+            <span class="h-deadline-month">AUG</span>
+            <span class="h-deadline-day">10</span>
+            <span class="h-deadline-year">2026</span>
+          </div>
+          <div class="h-deadline-card__body">
+            <div class="h-deadline-urgent h-deadline-urgent--danger">Mandatory</div>
+            <h3>Voter ID Linking</h3>
+            <p>Mandatory linking of Voter ID with National ID for the upcoming electoral roll update.</p>
+            <a href="404.html" class="h-deadline-action">Link IDs →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         FLAGSHIP DIGITAL INITIATIVES
+    ══════════════════════════════════════════════════ -->
+    <section class="h-initiatives container" id="initiatives">
+      <div class="h-section-header text-center" data-anim="fade-up">
+        <div class="h-section-badge">Digital India</div>
+        <h2>Flagship <span class="h-gradient-text">Digital Initiatives</span></h2>
+        <p>Building a future-ready digital ecosystem for every citizen.</p>
+      </div>
+      <div class="h-initiatives__grid">
+
+        <div class="h-init-card" data-anim="fade-up" data-delay="100">
+          <div class="h-init-card__icon" style="background: rgba(99,102,241,0.12); color: #6366f1;">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="h-init-card__accent" style="background: #6366f1;"></div>
+          <h3>e-Rupi</h3>
+          <p>Contactless, cashless digital payment solution for welfare benefits and government disbursements.</p>
+          <a href="404.html" class="h-init-card__link">Learn More →</a>
+        </div>
+
+        <div class="h-init-card" data-anim="fade-up" data-delay="200">
+          <div class="h-init-card__icon" style="background: rgba(245,158,11,0.12); color: #f59e0b;">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div class="h-init-card__accent" style="background: #f59e0b;"></div>
+          <h3>DigiLocker</h3>
+          <p>Secure cloud document vault for authentic digital documents — Aadhaar, PAN, RC, and more.</p>
+          <a href="404.html" class="h-init-card__link">Learn More →</a>
+        </div>
+
+        <div class="h-init-card" data-anim="fade-up" data-delay="300">
+          <div class="h-init-card__icon" style="background: rgba(239,68,68,0.12); color: #ef4444;">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div class="h-init-card__accent" style="background: #ef4444;"></div>
+          <h3>O.N.D.C.</h3>
+          <p>Open network promoting open digital commerce for all aspects of exchange across India.</p>
+          <a href="404.html" class="h-init-card__link">Learn More →</a>
+        </div>
+
+        <div class="h-init-card" data-anim="fade-up" data-delay="400">
+          <div class="h-init-card__icon" style="background: rgba(59,130,246,0.12); color: #3b82f6;">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div class="h-init-card__accent" style="background: #3b82f6;"></div>
+          <h3>UMANG</h3>
+          <p>One mobile app to access all government services digitally, anytime from anywhere.</p>
+          <a href="404.html" class="h-init-card__link">Learn More →</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         POPULAR SCHEMES
+    ══════════════════════════════════════════════════ -->
+    <section class="h-schemes container" id="schemes">
+      <div class="h-section-header" data-anim="fade-up">
+        <div class="h-section-badge">Government Schemes</div>
+        <h2>Popular Government <span class="h-gradient-text">Schemes</span></h2>
+        <p>Explore welfare and development initiatives you might be eligible for.</p>
+      </div>
+      <div class="h-schemes__grid">
+
+        <div class="h-scheme-card glass-panel" data-anim="fade-up" data-delay="100">
+          <div class="h-scheme-card__img-wrap">
+            <img src="images/digital_literacy.webp" alt="Digital Literacy Program" class="h-scheme-card__img">
+          </div>
+          <div class="h-scheme-card__top">
+            <div class="h-scheme-icon" style="background: rgba(99,102,241,0.1); color: #6366f1;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <span class="h-scheme-status h-scheme-status--open">Open</span>
+          </div>
+          <h3>Digital Literacy Program</h3>
+          <p>Free basic computer and internet training for citizens above 50 years to bridge the digital divide.</p>
+          <a href="404.html" class="h-scheme-link">View Details →</a>
+        </div>
+
+        <div class="h-scheme-card glass-panel" data-anim="fade-up" data-delay="200">
+          <div class="h-scheme-card__img-wrap">
+            <img src="images/green_home_subsidy.webp" alt="Green Home Subsidy" class="h-scheme-card__img">
+          </div>
+          <div class="h-scheme-card__top">
+            <div class="h-scheme-icon" style="background: rgba(16,185,129,0.1); color: #10b981;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <span class="h-scheme-status h-scheme-status--open">Open</span>
+          </div>
+          <h3>Green Home Subsidy</h3>
+          <p>Up to 30% subsidy on installation of residential solar panels and rainwater harvesting systems.</p>
+          <a href="404.html" class="h-scheme-link">View Details →</a>
+        </div>
+
+        <div class="h-scheme-card glass-panel" data-anim="fade-up" data-delay="300">
+          <div class="h-scheme-card__img-wrap">
+            <img src="images/startup_seed_fund.webp" alt="Startup Seed Fund" class="h-scheme-card__img">
+          </div>
+          <div class="h-scheme-card__top">
+            <div class="h-scheme-icon" style="background: rgba(245,158,11,0.1); color: #f59e0b;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <span class="h-scheme-status h-scheme-status--closing">Closing Soon</span>
+          </div>
+          <h3>Startup Seed Fund</h3>
+          <p>Collateral-free loans and mentorship for tech startups focused on agriculture and clean energy.</p>
+          <a href="404.html" class="h-scheme-link">View Details →</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         DEPARTMENTS
+    ══════════════════════════════════════════════════ -->
+    <section class="h-departments container" id="departments">
+      <div class="h-section-header text-center" data-anim="fade-up">
+        <div class="h-section-badge">Integrated Network</div>
+        <h2>Integrated <span class="h-gradient-text">Departments</span></h2>
+        <p>Connecting all major administrative bodies under one platform.</p>
+      </div>
+      <div class="h-dept__grid" data-anim="fade-up">
+        <div class="h-dept-item glass-panel">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Internal Security</span>
+        </div>
+        <div class="h-dept-item glass-panel">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span>Finance &amp; Commerce</span>
+        </div>
+        <div class="h-dept-item glass-panel">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span>Health &amp; Welfare</span>
+        </div>
+        <div class="h-dept-item glass-panel">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span>Housing &amp; Urban</span>
+        </div>
+        <div class="h-dept-item glass-panel">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>External Affairs</span>
+        </div>
+        <div class="h-dept-item glass-panel">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Education &amp; Skills</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         NEWS & ANNOUNCEMENTS
+    ══════════════════════════════════════════════════ -->
+    <section class="h-news container" id="news">
+      <div class="h-section-header" data-anim="fade-up">
+        <div class="h-section-badge">News &amp; Updates</div>
+        <h2>Latest <span class="h-gradient-text">Announcements</span></h2>
+        <p>Stay informed with recent government releases and program updates.</p>
+      </div>
+      <div class="h-news__grid">
+
+        <article class="h-news-card h-news-card--featured glass-panel" data-anim="fade-up" data-delay="100">
+          <div class="h-news-card__img-wrap">
+            <img src="images/digital_id_announcement.webp" alt="Unified Digital ID" class="h-news-card__img">
+          </div>
+          <div class="h-news-card__date">July 02, 2026</div>
+          <div class="h-news-card__badge">Breaking</div>
+          <h3>Unified Digital ID Portal Launches Nationwide</h3>
+          <p>The government today announced the full roll-out of the unified digital identity portal, enabling citizens to access all services using a single profile.</p>
+          <a href="404.html" class="h-news-link">Read Press Release →</a>
+        </article>
+
+        <div class="h-news__secondary">
+          <article class="h-news-card h-news-card--secondary glass-panel" data-anim="fade-up" data-delay="200">
+            <div class="h-news-card__img-wrap">
+              <img src="images/tax_incentive_announcement.webp" alt="Tax Filing" class="h-news-card__img">
+            </div>
+            <div class="h-news-card__content">
+              <div class="h-news-card__date">June 28, 2026</div>
+              <h3>New Tax Filing Incentives for Small Businesses</h3>
+              <p>Ministry of Revenue offering streamlined paperless filing and tax credits for registered small businesses.</p>
+              <a href="404.html" class="h-news-link">Read More →</a>
+            </div>
+          </article>
+          <article class="h-news-card h-news-card--secondary glass-panel" data-anim="fade-up" data-delay="300">
+            <div class="h-news-card__img-wrap">
+              <img src="images/eco_transit_announcement.webp" alt="Eco-Transit" class="h-news-card__img">
+            </div>
+            <div class="h-news-card__content">
+              <div class="h-news-card__date">June 15, 2026</div>
+              <h3>Eco-Transit Subsidy Program Registration Open</h3>
+              <p>Eligible citizens can now apply for monthly public transit subsidies under the green initiative.</p>
+              <a href="404.html" class="h-news-link">Read More →</a>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         TESTIMONIALS
+    ══════════════════════════════════════════════════ -->
+    <section class="h-testimonials" id="testimonials">
+      <div class="h-testimonials__bg"></div>
+      <div class="container">
+        <div class="h-section-header text-center" data-anim="fade-up">
+          <div class="h-section-badge">Success Stories</div>
+          <h2>Citizen <span class="h-gradient-text">Success Stories</span></h2>
+          <p>See how Stackly is making a real difference in people's lives across the nation.</p>
+        </div>
+        <div class="h-testimonials__grid">
+
+          <div class="h-testimonial-card" data-anim="fade-up" data-delay="100">
+            <div class="h-testimonial-card__quote">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="rgba(99,102,241,0.3)"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1.5.5 1.5 1.5L5 21h-2zm13 0c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1.5.5 1.5 1.5L18 21h-2z"/></svg>
+            </div>
+            <p>"Renewing my passport was incredibly fast. I completed the form in 10 minutes, paid online, and tracked the delivery. It arrived in 4 days — unbelievable!"</p>
+            <div class="h-testimonial-card__author">
+              <div class="h-testimonial-card__avatar" style="background: linear-gradient(135deg, #6366f1, #0ea5e9);">AV</div>
+              <div>
+                <strong>Amit Verma</strong>
+                <span>Freelance Designer, Mumbai</span>
+              </div>
+            </div>
+            <div class="h-testimonial-card__rating">★★★★★</div>
+          </div>
+
+          <div class="h-testimonial-card" data-anim="fade-up" data-delay="200">
+            <div class="h-testimonial-card__quote">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="rgba(99,102,241,0.3)"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1.5.5 1.5 1.5L5 21h-2zm13 0c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1.5.5 1.5 1.5L18 21h-2z"/></svg>
+            </div>
+            <p>"As a small business owner, dealing with licensing was a headache. Doing it via Stackly was simplified and completely paperless. Absolutely fantastic experience."</p>
+            <div class="h-testimonial-card__author">
+              <div class="h-testimonial-card__avatar" style="background: linear-gradient(135deg, #ef4444, #f59e0b);">PS</div>
+              <div>
+                <strong>Priya Sharma</strong>
+                <span>Boutique Owner, Delhi</span>
+              </div>
+            </div>
+            <div class="h-testimonial-card__rating">★★★★★</div>
+          </div>
+
+          <div class="h-testimonial-card" data-anim="fade-up" data-delay="300">
+            <div class="h-testimonial-card__quote">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="rgba(99,102,241,0.3)"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1.5.5 1.5 1.5L5 21h-2zm13 0c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1.5.5 1.5 1.5L18 21h-2z"/></svg>
+            </div>
+            <p>"I was able to register my startup and access the Seed Fund entirely online. What used to take months of office visits was done in a week on my phone!"</p>
+            <div class="h-testimonial-card__author">
+              <div class="h-testimonial-card__avatar" style="background: linear-gradient(135deg, #10b981, #3b82f6);">RV</div>
+              <div>
+                <strong>Rahul Verma</strong>
+                <span>Tech Entrepreneur, Bengaluru</span>
+              </div>
+            </div>
+            <div class="h-testimonial-card__rating">★★★★★</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         FAQ SECTION
+    ══════════════════════════════════════════════════ -->
+    <section class="h-faq container" id="faq">
+      <div class="h-faq__inner">
+        <div class="h-faq__sidebar" data-anim="fade-up">
+          <div class="h-section-badge">FAQs</div>
+          <h2>Frequently <span class="h-gradient-text">Asked Questions</span></h2>
+          <p>Find quick answers to common questions about Stackly services.</p>
+          <div class="h-faq-help-card glass-panel">
+            <div class="h-faq-help-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <h4>Need More Help?</h4>
+            <p>Our support team is available 24/7 to assist you with any queries.</p>
+            <a href="tel:1800112233" class="h-faq-help-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 15v1.92z"/></svg>
+              1800 11 2233
+            </a>
+            <a href="contact.html" class="h-faq-help-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              support@stackly.gov
+            </a>
+          </div>
+        </div>
+        <div class="h-faq__accordion" data-anim="fade-up">
+
+          <div class="h-faq-item glass-panel">
+            <button class="h-faq-question">
+              <span>Is my personal data secure on Stackly?</span>
+              <svg class="h-faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="h-faq-answer">
+              <p>Yes. Stackly uses end-to-end multi-factor authentication, state-of-the-art encryption standards, and operates under strict national data privacy regulations to ensure your data remains confidential and secure.</p>
+            </div>
+          </div>
+
+          <div class="h-faq-item glass-panel">
+            <button class="h-faq-question">
+              <span>How do I track my submitted applications?</span>
+              <svg class="h-faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="h-faq-answer">
+              <p>You can track any application using your unique Application ID. Simply use the 'Track Application' page or navigate to your personal dashboard after logging in.</p>
+            </div>
+          </div>
+
+          <div class="h-faq-item glass-panel">
+            <button class="h-faq-question">
+              <span>Can I apply for services across different states?</span>
+              <svg class="h-faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="h-faq-answer">
+              <p>Yes. Stackly is a nationally integrated platform. You can access and apply for both central government and state-level services from any location in India.</p>
+            </div>
+          </div>
+
+          <div class="h-faq-item glass-panel">
+            <button class="h-faq-question">
+              <span>Are there any service fees for using Stackly?</span>
+              <svg class="h-faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="h-faq-answer">
+              <p>Stackly as a platform is completely free to use. Standard government fees may apply for specific services (e.g., passport application fees), but there are no additional platform charges.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         QUICK FIND SECTION
+    ══════════════════════════════════════════════════ -->
+    <section class="h-quickfind" role="search">
+      <div class="container">
+        <div class="h-quickfind__inner glass-panel" data-anim="fade-up">
+          <div class="h-quickfind__label">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Quick Service Finder
+          </div>
+          <form class="h-quickfind__form" onsubmit="event.preventDefault(); if(!document.getElementById('qf-category').value || !document.getElementById('qf-service').value || !document.getElementById('qf-state').value) { alert('Please select a category, service, and region.'); } else { window.location.href='404.html'; }">
+            <div class="h-qf-field">
+              <label for="qf-category">Category</label>
+              <select id="qf-category">
+                <option value="" disabled selected>Select Category</option>
+                <option>Identity &amp; Passports</option>
+                <option>Taxes &amp; Revenue</option>
+                <option>Transport &amp; Vehicles</option>
+                <option>Health &amp; Welfare</option>
+                <option>Business Licenses</option>
+              </select>
+            </div>
+            <div class="h-qf-field">
+              <label for="qf-service">Service</label>
+              <select id="qf-service">
+                <option value="" disabled selected>Select Service</option>
+                <option>Renew Passport</option>
+                <option>Apply for Driving License</option>
+                <option>Pay Property Tax</option>
+                <option>Register a Business</option>
+                <option>Birth/Death Certificate</option>
+              </select>
+            </div>
+            <div class="h-qf-field">
+              <label for="qf-state">State/Region</label>
+              <select id="qf-state">
+                <option value="" disabled selected>Select Region</option>
+                <option>Maharashtra</option>
+                <option>Delhi</option>
+                <option>Karnataka</option>
+                <option>Tamil Nadu</option>
+                <option>Gujarat</option>
+              </select>
+            </div>
+            <button type="submit" class="h-qf-btn">
+              Search Services
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         CTA BANNER
+    ══════════════════════════════════════════════════ -->
+    <section class="h-cta-banner container" data-anim="fade-up">
+      <div class="h-cta-banner__inner">
+        <div class="h-cta-banner__bg-orb h-cta-banner__bg-orb--1"></div>
+        <div class="h-cta-banner__bg-orb h-cta-banner__bg-orb--2"></div>
+        <div class="h-cta-banner__content">
+          <div class="h-section-badge" style="margin-bottom: 1rem;">Get Started Today</div>
+          <h2>Ready to Access <span class="h-gradient-text">Government Services</span> Digitally?</h2>
+          <p>Join 50 million+ citizens who already use Stackly for seamless, paperless government service delivery.</p>
+          <div class="h-cta-banner__btns">
+            <a href="404.html" class="h-cta-banner__btn-primary">
+              Create Free Account
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="404.html" class="h-cta-banner__btn-secondary">
+              Explore Services
+            </a>
+          </div>
+        </div>
+        <div class="h-cta-banner__stats">
+          <div class="h-cta-stat">
+            <span class="h-cta-stat__num">50M+</span>
+            <span class="h-cta-stat__label">Citizens Served</span>
+          </div>
+          <div class="h-cta-stat">
+            <span class="h-cta-stat__num">1,200+</span>
+            <span class="h-cta-stat__label">Digital Services</span>
+          </div>
+          <div class="h-cta-stat">
+            <span class="h-cta-stat__num">98%</span>
+            <span class="h-cta-stat__label">On-Time Delivery</span>
+          </div>
+          <div class="h-cta-stat">
+            <span class="h-cta-stat__num">24/7</span>
+            <span class="h-cta-stat__label">Support</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <img src="stackly_all_green.webp" alt="Stackly Logo" style="height: 100px; width: auto; border-radius: 4px;">
+          </a>
+          <p class="footer-desc">Empowering citizens through transparent, accessible, and digital government services.</p>
+          <div class="footer-social">
+            <a href="404.html" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="404.html" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+            <a href="404.html" aria-label="Twitter (X)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16zM4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg></a>
+            <a href="404.html" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="track.html">Track Application</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="404.html">Help Center</a></li>
+            <li><a href="404.html">Community Forum</a></li>
+            <li><a href="404.html">Report an Issue</a></li>
+            <li><a href="404.html">Live Chat</a></li>
+            <li><a href="404.html">FAQs</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>Email: <a href="mailto:support@stackly.gov" style="color: inherit; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">support@stackly.gov</a></p>
+          <p>Helpline: <a href="tel:+919442212345" style="color: inherit; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">+91 94422 12345</a></p>
+          <p>Address: MMR Complex, Chinna Thirupathi, near Chinna Muniyappan Kovil, Salem, Tamil Nadu 636008</p>
+          <p>Mon - Fri, 9:00 AM to 6:00 PM</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="404.html">Privacy Policy</a>
+          <a href="404.html">Terms of Use</a>
+          <a href="404.html">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script>
+    // Hero BG Slideshow
+    document.addEventListener('DOMContentLoaded', () => {
+      const slides = document.querySelectorAll('.h-hero__slide');
+      let cur = 0;
+      setInterval(() => {
+        slides[cur].classList.remove('active');
+        cur = (cur + 1) % slides.length;
+        slides[cur].classList.add('active');
+      }, 5000);
+
+      // FAQ Accordion
+      document.querySelectorAll('.h-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.h-faq-item');
+          const answer = item.querySelector('.h-faq-answer');
+          const isOpen = item.classList.contains('open');
+          
+          document.querySelectorAll('.h-faq-item').forEach(i => {
+            i.classList.remove('open');
+            i.querySelector('.h-faq-answer').style.maxHeight = null;
+          });
+          
+          if (!isOpen) {
+            item.classList.add('open');
+            answer.style.maxHeight = answer.scrollHeight + "px";
+          }
+        });
+      });
+
+      // Counter Animation
+      const counters = document.querySelectorAll('.h-counter');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const target = parseInt(el.dataset.target, 10);
+            const suffix = el.dataset.suffix || '';
+            let start = 0;
+            const duration = 1800;
+            const step = target / (duration / 16);
+            const timer = setInterval(() => {
+              start += step;
+              if (start >= target) {
+                el.textContent = target.toLocaleString() + suffix;
+                clearInterval(timer);
+              } else {
+                el.textContent = Math.floor(start).toLocaleString() + suffix;
+              }
+            }, 16);
+            observer.unobserve(el);
+          }
+        });
+      }, { threshold: 0.5 });
+      counters.forEach(c => observer.observe(c));
+    });
+  </script>
+</body>
+</html>

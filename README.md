@@ -1,0 +1,1 @@
+Inspecting project files and preparing to add animation and content.

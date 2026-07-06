@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ministry of Health | Stackly</title>
+  <meta name="description" content="Official portal for the Ministry of Health, providing healthcare schemes, hospital lists, and wellness resources.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Department Specific Overrides */
+    .dept-hero { padding: 10rem 5% 5rem; background: linear-gradient(135deg, rgba(5, 150, 105, 0.2) 0%, var(--bg-darker) 100%); position: relative; border-bottom: 1px solid var(--glass-border); }
+    .dept-hero-inner { max-width: 1200px; margin: 0 auto; display: flex; gap: 4rem; align-items: center; }
+    .dept-hero-content { flex: 1; }
+    .dept-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(5, 150, 105, 0.15); color: var(--primary); padding: 0.5rem 1rem; border-radius: 99px; font-weight: 600; font-size: 0.85rem; margin-bottom: 1.5rem; border: 1px solid rgba(5, 150, 105, 0.3); }
+    .dept-hero h1 { font-family: var(--font-display); font-size: 3.5rem; line-height: 1.1; margin-bottom: 1.5rem; color: var(--text-main); }
+    .dept-hero p { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.6; max-width: 600px; }
+    
+    .minister-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 20px; padding: 1.5rem; display: flex; gap: 1.5rem; align-items: center; backdrop-filter: blur(12px); box-shadow: var(--glass-shadow); max-width: 400px; }
+    .minister-img { width: 80px; height: 80px; border-radius: 50%; background: var(--bg-dark); overflow: hidden; border: 2px solid var(--primary); }
+    .minister-img img { width: 100%; height: 100%; object-fit: cover; }
+    .minister-info h4 { font-size: 1.1rem; margin-bottom: 0.25rem; color: var(--text-main); }
+    .minister-info span { font-size: 0.85rem; color: var(--primary); font-weight: 600; }
+    .minister-info p { font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem; }
+
+    .dept-stats { display: flex; gap: 2rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--glass-border); }
+    .dept-stat-box h3 { font-size: 1.5rem; color: var(--text-main); margin-bottom: 0.25rem; }
+    .dept-stat-box p { font-size: 0.85rem; color: var(--text-secondary); }
+
+    .dept-section { padding: 5rem 0; }
+    .dept-section-title { font-family: var(--font-display); font-size: 2rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem; }
+    .dept-section-title::after { content: ''; flex: 1; height: 1px; background: var(--glass-border); }
+
+    .dept-services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+    
+    .document-list { display: flex; flex-direction: column; gap: 1rem; }
+    .doc-item { background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1.5rem; display: flex; align-items: center; justify-content: space-between; transition: var(--transition); }
+    .doc-item:hover { background: rgba(255,255,255,0.06); border-color: var(--primary); }
+    .doc-meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+    .doc-type { font-size: 0.75rem; font-weight: 600; color: var(--secondary); background: rgba(217, 119, 6, 0.1); padding: 0.2rem 0.6rem; border-radius: 4px; }
+    .doc-date { font-size: 0.8rem; color: var(--text-secondary); }
+    .doc-title { font-size: 1.1rem; font-weight: 500; color: var(--text-main); }
+    
+    @media (max-width: 900px) {
+      .dept-hero-inner { flex-direction: column; gap: 3rem; }
+      .dept-stats { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner container">
+      <a href="index.html" class="nav-logo" aria-label="Stackly Home">
+        <img src="stackly_all_green.webp" alt="Stackly Logo" style="height: 32px; width: auto; border-radius: 4px;">
+      </a>
+      <ul class="nav-menu" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="track.html">Track Application</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="tel:+919442212345" class="nav-phone">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 15v1.72z"/>
+        </svg>
+        <div class="nav-phone-text">
+          <span>Citizen Helpline</span>
+          <strong>+91 94422 12345</strong>
+        </div>
+      </a>
+      <div class="nav-login-btn-wrap">
+        <a href="login.html" class="nav-login-btn transparent" >Sign In</a>
+        <a href="register.html" class="nav-login-btn primary" >Create Account</a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle mobile menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="mobile-menu-inner">
+      <div class="mobile-menu-header">
+        <a href="index.html" class="nav-logo">
+          <img src="stackly_all_green.webp" alt="Stackly Logo" style="height: 70px; width: auto; border-radius: 4px;">
+        </a>
+        <button class="mobile-menu-close" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="mobile-nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="track.html">Track Application</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="mobile-login-wrap">
+        <a href="login.html" class="mobile-login-btn">Sign In</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- DEPARTMENT HERO -->
+    <section class="dept-hero">
+      <div class="dept-hero-inner container">
+        <div class="dept-hero-content" data-anim="fade-up">
+          <div class="dept-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            Healthcare Sector
+          </div>
+          <h1>Ministry of <span class="text-gradient">Health & Welfare</span></h1>
+          <p>Dedicated to ensuring robust healthcare infrastructure, accessible medical services, and comprehensive wellness schemes for all citizens across the nation.</p>
+          
+          <div class="dept-stats">
+            <div class="dept-stat-box">
+              <h3>24,000+</h3>
+              <p>Hospitals Linked</p>
+            </div>
+            <div class="dept-stat-box">
+              <h3>1.2B</h3>
+              <p>Vaccines Administered</p>
+            </div>
+            <div class="dept-stat-box">
+              <h3>85%</h3>
+              <p>Scheme Coverage</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="dept-hero-visual" data-anim="fade-up" data-delay="200">
+          <div class="minister-card">
+            <div class="minister-img">
+              <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--text-secondary); background:rgba(255,255,255,0.05); padding:1rem;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </div>
+            <div class="minister-info">
+              <h4>Dr. A. K. Singh</h4>
+              <span>Hon'ble Minister of Health</span>
+              <p>"Our priority is universal health coverage and accessible digital health records for every citizen."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPARTMENT SERVICES -->
+    <section class="dept-section container">
+      <h2 class="dept-section-title" data-anim="fade-up">Key Health Services</h2>
+      <div class="dept-services-grid">
+        <!-- Service Card -->
+        <a href="#" class="service-card glass-panel" data-anim="fade-up" data-delay="100" style="text-align:left; padding: 2rem;">
+          <div class="service-icon" style="margin: 0 0 1.5rem 0;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+          </div>
+          <h3 style="margin-bottom: 0.5rem; font-size: 1.2rem;">National Health Card</h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem;">Apply for your unique digital health ID to store medical records securely.</p>
+        </a>
+        <!-- Service Card -->
+        <a href="#" class="service-card glass-panel" data-anim="fade-up" data-delay="200" style="text-align:left; padding: 2rem;">
+          <div class="service-icon" style="margin: 0 0 1.5rem 0; color: var(--secondary); background: rgba(217, 119, 6, 0.1);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </div>
+          <h3 style="margin-bottom: 0.5rem; font-size: 1.2rem;">Book OPD Appointment</h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem;">Schedule online appointments at government hospitals and dispensaries.</p>
+        </a>
+        <!-- Service Card -->
+        <a href="#" class="service-card glass-panel" data-anim="fade-up" data-delay="300" style="text-align:left; padding: 2rem;">
+          <div class="service-icon" style="margin: 0 0 1.5rem 0;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          </div>
+          <h3 style="margin-bottom: 0.5rem; font-size: 1.2rem;">Download Certificates</h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem;">Access vaccination certificates and medical fitness reports instantly.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- NOTIFICATIONS & CIRCULARS -->
+    <section class="dept-section container" style="padding-top: 0;">
+      <h2 class="dept-section-title" data-anim="fade-up">Recent Publications & Circulars</h2>
+      <div class="document-list">
+        <div class="doc-item" data-anim="fade-up" data-delay="100">
+          <div>
+            <div class="doc-meta">
+              <span class="doc-type">Guidelines</span>
+              <span class="doc-date">August 12, 2026</span>
+            </div>
+            <h3 class="doc-title">Updated Protocols for Seasonal Flu Management</h3>
+          </div>
+          <a href="#" class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download PDF
+          </a>
+        </div>
+        
+        <div class="doc-item" data-anim="fade-up" data-delay="200">
+          <div>
+            <div class="doc-meta">
+              <span class="doc-type" style="background: rgba(5, 150, 105, 0.1); color: var(--primary);">Notification</span>
+              <span class="doc-date">August 05, 2026</span>
+            </div>
+            <h3 class="doc-title">Expansion of Maternal Health Scheme to Rural Districts</h3>
+          </div>
+          <a href="#" class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download PDF
+          </a>
+        </div>
+        
+        <div class="doc-item" data-anim="fade-up" data-delay="300">
+          <div>
+            <div class="doc-meta">
+              <span class="doc-type" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">Alert</span>
+              <span class="doc-date">July 28, 2026</span>
+            </div>
+            <h3 class="doc-title">Advisory on Rising Dengue Cases in Southern States</h3>
+          </div>
+          <a href="#" class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download PDF
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <img src="stackly_all_green.webp" alt="Stackly Logo" style="height: 28px; width: auto; border-radius: 4px;">
+          </a>
+          <p class="footer-desc">Empowering citizens through transparent, accessible, and digital government services.</p>
+          <div class="footer-social">
+            <a href="404.html" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="404.html" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+            <a href="404.html" aria-label="Twitter (X)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16zM4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg></a>
+            <a href="404.html" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="about.html" >About Stackly</a></li>
+            <li><a href="services.html" >All Services</a></li>
+            <li><a href="department-home.html" >Departments</a></li>
+            <li><a href="#">News & Updates</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="track.html" >Track Application</a></li>
+            <li><a href="#">Report an Issue</a></li>
+            <li><a href="contact.html" >Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>Email: <a href="mailto:support@stackly.gov" style="color: inherit; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">support@stackly.gov</a></p>
+          <p>Helpline: <a href="tel:+919442212345" style="color: inherit; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">+91 94422 12345</a></p>
+          <p>Address: MMR Complex, Chinna Thirupathi, near Chinna Muniyappan Kovil, Salem, Tamil Nadu 636008</p>
+          <p>Mon - Fri, 9:00 AM to 6:00 PM</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="404.html">Privacy Policy</a>
+          <a href="404.html">Terms of Use</a>
+          <a href="404.html">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

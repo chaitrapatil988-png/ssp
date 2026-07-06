@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Not Found | Stackly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.95), rgba(2, 6, 23, 1)), url('images/home_bg_new.webp');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+    .error-container {
+      padding: 2rem;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .error-panel {
+      max-width: 550px;
+      width: 100%;
+      padding: 4rem 2.5rem;
+      border-radius: 32px;
+      box-shadow: var(--glass-shadow);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 0.3s ease;
+    }
+    .error-panel:hover {
+      transform: translateY(-5px);
+    }
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+    @media (max-width: 480px) {
+      .button-group {
+        flex-direction: column;
+      }
+      .error-panel {
+        padding: 3rem 1.5rem;
+      }
+      .error-panel h1 {
+        font-size: 2rem !important;
+      }
+    }
+    .btn-back {
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .btn-back:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-2px);
+    }
+    .btn-home {
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: var(--primary);
+      color: white;
+      border: none;
+    }
+    .btn-home:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="error-container">
+    <div class="error-panel" data-anim="fade-up">
+      <h1 style="font-size: clamp(6rem, 15vw, 10rem); font-weight: 900; line-height: 1; margin: 0; background: linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 10px 20px rgba(5, 150, 105, 0.2));">404</h1>
+      <h2 style="font-size: 2rem; margin-top: 1rem; margin-bottom: 1rem;">Page Not Found</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 2.5rem;">Oops! The page you are looking for does not exist.</p>
+      <div class="button-group">
+        <a href="#" onclick="history.back(); return false;" class="btn-back" style="padding: 1rem 2.5rem; font-size: 1.05rem;">Go Back</a>
+        <a href="index.html" class="btn-home" style="padding: 1rem 2.5rem; font-size: 1.05rem;">Home Page</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

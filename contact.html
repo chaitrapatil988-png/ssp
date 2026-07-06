@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Stackly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-hero {
+      padding: 10rem 5% 4rem;
+      text-align: center;
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.9), rgba(2, 6, 23, 0.95)), url('images/page_header_bg.webp');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .page-hero h1 { font-size: 3.5rem; margin-bottom: 1.5rem; }
+    .page-hero p { font-size: 1.2rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto; line-height: 1.6; }
+    
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 4rem;
+      padding: 4rem 0 8rem;
+    }
+    @media (max-width: 768px) {
+      .contact-container { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .info-card { padding: 1.25rem; gap: 1rem; }
+      .contact-form { padding: 1.5rem; }
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      gap: 1.5rem;
+    }
+    .info-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      padding: 2rem;
+      border-radius: 16px;
+      display: flex;
+      gap: 1.5rem;
+    }
+    .info-icon { width: 48px; height: 48px; border-radius: 50%; background: rgba(79, 70, 229,0.1); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .info-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .info-card p, .info-card a { color: var(--text-secondary); font-size: 0.95rem; text-decoration: none; line-height: 1.5; }
+    .info-card a:hover { color: var(--primary); }
+
+    .contact-form {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      padding: 3rem;
+      border-radius: 24px;
+    }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label { display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.9rem; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      background: rgba(0,0,0,0.2);
+      border: 1px solid var(--glass-border);
+      padding: 1rem;
+      border-radius: 12px;
+      color: white;
+      font-family: inherit;
+      outline: none;
+    }
+    .form-group select option {
+      background: #0f172a;
+      color: white;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: var(--primary);
+    }
+    .btn-submit {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-submit:hover { background: var(--primary-hover); transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner container">
+      <a href="index.html" class="nav-logo" aria-label="Stackly Home">
+        <img src="stackly_all_green.webp" alt="Stackly Logo" style="height: 32px; width: auto; border-radius: 4px;">
+      </a>
+      <ul class="nav-menu" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="track.html">Track Application</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      <a href="tel:+919442212345" class="nav-phone">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 15v1.92z"/>
+        </svg>
+        <div class="nav-phone-text">
+          <span>Citizen Helpline</span>
+          <strong>+91 94422 12345</strong>
+        </div>
+      </a>
+      <div class="nav-login-btn-wrap">
+        <a href="login.html" class="nav-login-btn transparent" >Sign In</a>
+        <a href="register.html" class="nav-login-btn primary" >Create Account</a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle mobile menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="mobile-menu-inner">
+      <div class="mobile-menu-header">
+        <a href="index.html" class="nav-logo">
+          <img src="stackly_all_green.webp" alt="Stackly Logo" style="height: 70px; width: auto; border-radius: 4px;">
+        </a>
+        <button class="mobile-menu-close" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="mobile-nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="track.html">Track Application</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      <div class="mobile-login-wrap">
+        <a href="login.html" class="mobile-login-btn">Sign In</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-hero" style="position: relative; overflow: hidden;">
+      <div class="floating-shape hero-shape-1"></div>
+      <div class="floating-shape hero-shape-2"></div>
+      <div class="floating-shape hero-shape-3"></div>
+      <div class="container" data-anim="fade-up" style="position: relative; z-index: 1;">
+        <div>
+          <h1>Contact <span class="text-gradient">Support</span></h1>
+          <p>Have a question or facing an issue? Our dedicated support team is available 24/7 to assist you with your applications and services.<br><br><span style="font-size: 1rem; opacity: 0.9;">Whether you need help navigating a specific service, updating your digital identity, or tracking an ongoing application, our trained professionals are ready to help. Reach out to us via email, our toll-free helpline, or by visiting our central support office. We are committed to resolving your queries quickly and efficiently.</span></p>
+        </div>
+        <div class="page-hero-image-wrap">
+          <img src="images/video_thumb.webp" alt="Contact Support Illustration" class="page-hero-image">
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="padding: 3rem 1.5rem 0;">
+      <div class="contact-stats" data-anim="fade-up" data-delay="150">
+        <div class="stat-card">
+          <strong>24/7</strong>
+          <span>Live support availability for urgent issues</span>
+        </div>
+        <div class="stat-card">
+          <strong>95%</strong>
+          <span>Response rate for email requests within 24 hours</span>
+        </div>
+        <div class="stat-card">
+          <strong>3.2K</strong>
+          <span>Successful escalations handled last month</span>
+        </div>
+        <div class="stat-card">
+          <strong>1.8M</strong>
+          <span>Citizens served through Stackly support</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="container contact-container">
+      <div class="contact-info" data-anim="fade-up">
+        <div class="info-card">
+          <div class="info-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 15v1.92z"/></svg>
+          </div>
+          <div>
+            <h3>Helpline Numbers</h3>
+            <p style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; line-height: 1.5; font-size: 0.9rem; margin-top: 0.25rem;">
+              <span><strong>India:</strong> +91 94422 12345</span>
+              <span style="color: rgba(255,255,255,0.15);">|</span>
+              <span><strong>Salem:</strong> +91 427 240 0300</span>
+            </p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          </div>
+          <div>
+            <h3>Email Support</h3>
+            <p><a href="mailto:support@stackly.gov.in">support@stackly.gov.in</a><br>Replies usually within 24 hours.</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          </div>
+          <div>
+            <h3>Head Office</h3>
+            <p>MMR Complex, Chinna Thirupathi,<br>near Chinna Muniyappan Kovil,<br>Salem, Tamil Nadu 636008</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12,6 12,12 16,14"></polyline></svg>
+          </div>
+          <div>
+            <h3>Support Hours</h3>
+            <p>Monday - Friday: 9:00 AM to 6:00 PM IST<br>Online Portal: Available 24/7</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form" data-anim="fade-up" data-delay="200">
+        <h2 style="margin-bottom: 2rem; font-size: 1.8rem;">Send us a message</h2>
+        <form data-custom-validation="true" onsubmit="return validateContactForm(event);">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="John Doe" required pattern="[A-Za-z\s]+" title="Name must contain letters and spaces only.">
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="john@gmail.com" required pattern="[a-zA-Z0-9]+@gmail\.com" title="Please enter a valid Gmail address (letters and numbers only before @gmail.com).">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Department / Subject</label>
+            <select required>
+              <option value="">Select a department...</option>
+              <option value="tech">Technical Issue with Portal</option>
+              <option value="app">Application Status Inquiry</option>
+              <option value="payment">Payment Failure</option>
+              <option value="other">Other / General Feedback</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="5" placeholder="Please describe your issue in detail..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Submit Request</button>
+        </form>
+        <script>
+          function validateContactForm(e) {
+            e.preventDefault();
+            const form = e.target;
+            const name = form.querySelector('input[type="text"]').value.trim();
+            const email = form.querySelector('input[type="email"]').value.trim();
+            const dept = form.querySelector('select').value;
+            const message = form.querySelector('textarea').value.trim();
+
+            const nameRegex = /^[A-Za-z\s]+$/;
+            if (!nameRegex.test(name)) {
+              showToast('Name must contain letters and spaces only.', 'error');
+              return false;
+            }
+
+            const emailRegex = /^[a-zA-Z0-9]+@gmail\.com$/;
+            if (!emailRegex.test(email)) {
+              showToast('Please enter a valid Gmail address (letters and numbers only before @gmail.com).', 'error');
+              return false;
+            }
+
+            if (!dept) {
+              showToast('Please select a department.', 'error');
+              return false;
+            }
+
+            if (!message) {
+              showToast('Please enter your message.', 'error');
+              return false;
+            }
+
+            showToast('Your message has been sent. Our team will contact you shortly.', 'success');
+            form.reset();
+            return true;
+          }
+        </script>
+      </div>
+    </section>
+
+    <!-- REGIONAL OFFICES SECTION -->
+    <section class="container" style="padding: 4rem 1.5rem; background: linear-gradient(180deg, transparent, rgba(79, 70, 229, 0.05), transparent);">
+      <div class="section-header text-center" data-anim="fade-up">
+        <h2>Regional <span class="text-gradient">Branches</span></h2>
+        <p>Find a Stackly physical helpdesk in your major city.</p>
+      </div>
+      
+      <div class="office-grid" data-anim="fade-up">
+        
+        <div class="office-card">
+          <h3 style="margin-bottom: 0.5rem; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            Bengaluru
+          </h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5; margin-bottom: 1rem;">Digital India Block, Electronic City Phase 1, Bengaluru, Karnataka 560100</p>
+          <p style="color: var(--primary); font-size: 0.9rem; font-weight: 500;">+91 80 8765 4321</p>
+        </div>
+        
+        <div class="office-card">
+          <h3 style="margin-bottom: 0.5rem; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            Pune
+          </h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5; margin-bottom: 1rem;">Stackly Tech Tower, Hinjewadi Phase 2, Pune, Maharashtra 411057</p>
+          <p style="color: var(--primary); font-size: 0.9rem; font-weight: 500;">+91 20 4567 8901</p>
+        </div>
+        
+        <div class="office-card">
+          <h3 style="margin-bottom: 0.5rem; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            Hyderabad
+          </h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5; margin-bottom: 1rem;">Cyber Gateway, HITEC City, Hyderabad, Telangana 500081</p>
+          <p style="color: var(--primary); font-size: 0.9rem; font-weight: 500;">+91 40 3456 7890</p>
+        </div>
+        
+        <div class="office-card">
+          <h3 style="margin-bottom: 0.5rem; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            Coimbatore
+          </h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5; margin-bottom: 1rem;">Tidel Park, Avinashi Road, Coimbatore, Tamil Nadu 641014</p>
+          <p style="color: var(--primary); font-size: 0.9rem; font-weight: 500;">+91 422 2345 678</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT SUPPORT LAB SECTION -->
+    <section class="container" style="padding: 4rem 1.5rem 0; background: linear-gradient(180deg, transparent, rgba(79, 70, 229, 0.05), transparent);">
+      <div class="section-header text-center" data-anim="fade-up" data-delay="200">
+        <h2>Support <span class="text-gradient">Labs</span></h2>
+        <p>Live remote support channels and on-site assistance across major regions.</p>
+      </div>
+      <div class="contact-map" data-anim="fade-up" data-delay="250">
+        <div class="map-panel">
+          <div>
+            <h3>Immediate Assistance</h3>
+            <p>Our support experts are ready to help you through chat, phone, or video call. You can also visit our Head Office at Salem, Tamil Nadu.</p>
+            <ul style="list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1.25rem;">
+              <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
+                <span style="font-size: 1.5rem; color: var(--primary);">📍</span>
+                <div><strong>Salem Head Office</strong><p style="margin: 0.25rem 0 0; color: var(--text-secondary); line-height: 1.6;">MMR Complex, Chinna Thirupathi, near Chinna Muniyappan Kovil, Salem, Tamil Nadu 636008</p></div>
+              </li>
+              <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
+                <span style="font-size: 1.5rem; color: var(--primary);">💬</span>
+                <div><strong>Live Chat Support</strong><p style="margin: 0.25rem 0 0; color: var(--text-secondary); line-height: 1.6;">Chat with a support representative for guided portal help.</p></div>
+              </li>
+              <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
+                <span style="font-size: 1.5rem; color: var(--primary);">📞</span>
+                <div><strong>Helpline Hotline</strong><p style="margin: 0.25rem 0 0; color: var(--text-secondary); line-height: 1.6;">Helpline: +91 94422 12345 | Salem: +91 427 240 0300</p></div>
+              </li>
+            </ul>
+          </div>
+          <div style="border-radius: 18px; overflow: hidden; border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); line-height: 0;">
+            <iframe 
+              src="https://maps.google.com/maps?q=MMR%20Complex,%20Chinna%20Thirupathi,%20near%20Chinna%20Muniyappan%20Kovil,%20Salem,%20Tamil%20Nadu%20636008&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+              width="100%" 
+              height="350" 
+              style="border:0; filter: grayscale(1) invert(0.9) contrast(1.2) opacity(0.85);" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT FAQ SECTION -->
+    <section class="container" style="padding: 4rem 1.5rem 8rem;">
+      <div style="margin-bottom: 4rem; border-radius: 24px; overflow: hidden; border: 1px solid var(--glass-border); max-height: 400px; display: flex; align-items: center; justify-content: center;" data-anim="fade-up">
+        <img src="images/contact_center.webp" alt="Stackly Support Center" style="width: 100%; object-fit: cover;">
+      </div>
+
+      <div class="section-header text-center" data-anim="fade-up">
+        <h2>Support <span class="text-gradient">FAQ</span></h2>
+        <p>Quick answers before you reach out.</p>
+      </div>
+      
+      <div style="max-width: 800px; margin: 3rem auto 0; display: flex; flex-direction: column; gap: 1rem;" data-anim="fade-up">
+        
+        <div class="glass-panel" style="padding: 1.5rem; border-radius: 12px; border: 1px solid var(--glass-border);">
+          <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-main);">What are the helpline working hours?</h4>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">Our toll-free helpline (1800 11 2233) is operational 24/7, including weekends and public holidays.</p>
+        </div>
+        
+        <div class="glass-panel" style="padding: 1.5rem; border-radius: 12px; border: 1px solid var(--glass-border);">
+          <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-main);">How long until I receive an email response?</h4>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">Standard queries sent via the contact form or directly to support@stackly.gov.in are typically answered within 24-48 hours.</p>
+        </div>
+        
+        <div class="glass-panel" style="padding: 1.5rem; border-radius: 12px; border: 1px solid var(--glass-border);">
+          <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-main);">Can I escalate a delayed application here?</h4>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">Yes, you can select "Application Status Inquiry" in the contact form above. However, if your application has exceeded the maximum SLA (Service Level Agreement) days, you will find an "Escalate" button directly in your dashboard.</p>
+        </div>
+
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <img src="stackly_all_green.webp" alt="Stackly Logo" style="height: 100px; width: auto; border-radius: 4px;">
+          </a>
+          <p class="footer-desc">Empowering citizens through transparent, accessible, and digital government services.</p>
+          <div class="footer-social">
+            <a href="404.html" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="404.html" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+            <a href="404.html" aria-label="Twitter (X)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16zM4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg></a>
+            <a href="404.html" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="track.html">Track Application</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="404.html">Help Center</a></li>
+            <li><a href="404.html">Community Forum</a></li>
+            <li><a href="404.html">Report an Issue</a></li>
+            <li><a href="404.html">Live Chat</a></li>
+            <li><a href="404.html">FAQs</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>Email: <a href="mailto:support@stackly.gov" style="color: inherit; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">support@stackly.gov</a></p>
+          <p>Helpline: <a href="tel:+919442212345" style="color: inherit; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">+91 94422 12345</a></p>
+          <p>Address: MMR Complex, Chinna Thirupathi, near Chinna Muniyappan Kovil, Salem, Tamil Nadu 636008</p>
+          <p>Mon - Fri, 9:00 AM to 6:00 PM</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="404.html">Privacy Policy</a>
+          <a href="404.html">Terms of Use</a>
+          <a href="404.html">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="js/main.js"></script>
+</body>

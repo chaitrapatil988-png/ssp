@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Citizen Dashboard | Stackly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Professional Dashboard Layout */
+    body.dashboard-body {
+      background-color: var(--bg-darker);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 280px;
+      background: rgba(15, 23, 42, 0.97);
+      border-right: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      z-index: 100;
+    }
+
+    /* Overlay behind sidebar */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 9998;
+      backdrop-filter: blur(2px);
+    }
+    .sidebar-overlay.active {
+      display: block;
+    }
+
+    .sidebar-brand {
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--glass-border);
+      text-decoration: none;
+      background: linear-gradient(180deg, rgba(99, 102, 241, 0.06) 0%, transparent 100%);
+    }
+    .sidebar-brand img {
+      height: 120px;
+      width: auto;
+      object-fit: contain;
+      filter: hue-rotate(115deg) saturate(1.3) brightness(1.1);
+      transition: var(--transition);
+    }
+    .sidebar-brand:hover img {
+      filter: hue-rotate(115deg) saturate(1.5) brightness(1.25);
+      transform: scale(1.03);
+    }
+
+
+    .sidebar-brand h2 {
+      font-size: 1.5rem;
+      margin: 0;
+      color: var(--text-main);
+    }
+
+    .sidebar-nav {
+      padding: 2rem 1rem;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-radius: 12px;
+      margin-bottom: 0.5rem;
+      transition: var(--transition);
+      font-weight: 500;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+    }
+
+    .nav-item.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .sidebar-footer {
+      padding: 1.5rem 2rem;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .nav-item.logout {
+      color: #ef4444;
+      margin: 0;
+      padding: 0.75rem 0;
+    }
+    .nav-item.logout:hover {
+      background: transparent;
+      opacity: 0.8;
+    }
+
+    .sidebar-profile-btn:hover {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border-color: rgba(255, 255, 255, 0.15) !important;
+    }
+
+    /* MAIN CONTENT */
+    .main-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* TOP HEADER */
+    .top-header {
+      height: 80px;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+      z-index: 50;
+    }
+
+    .header-search {
+      position: relative;
+      width: 350px;
+    }
+
+    .header-search input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      border-radius: 99px;
+      padding: 0.6rem 1rem 0.6rem 2.5rem;
+      color: var(--text-main);
+      font-family: var(--font-body);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .header-search input:focus {
+      border-color: var(--primary);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .header-search svg {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+      width: 16px;
+      height: 16px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .notification-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: 50%;
+      transition: var(--transition);
+    }
+
+    .notification-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+    }
+
+    .notification-dot {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 8px;
+      height: 8px;
+      background: #ef4444;
+      border-radius: 50%;
+      border: 2px solid var(--bg-darker);
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: white;
+    }
+
+    /* DASHBOARD CONTENT */
+    .dashboard-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 3rem;
+    }
+
+    .welcome-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .welcome-banner h1 {
+      font-size: 2rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .welcome-banner p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .btn-new-app {
+      background: var(--primary);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+    .btn-new-app:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    /* KPI CARDS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .kpi-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .kpi-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    .kpi-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .kpi-icon.blue { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
+    .kpi-icon.orange { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+    .kpi-icon.green { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+
+    .kpi-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-info span {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* DATA TABLE */
+    .table-section {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .table-header h2 {
+      font-size: 1.25rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-secondary);
+      padding: 1rem 1rem 1rem 0;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    td {
+      padding: 1.25rem 1rem 1.25rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .status-pending { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+    .status-approved { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+    .status-review { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
+
+    .action-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .action-link:hover { text-decoration: underline; }
+
+    /* Sidebar toggle button — hidden on desktop */
+    .mobile-sidebar-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+    .mobile-sidebar-toggle:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Tablet & Mobile: Slide-in Drawer */
+    @media (max-width: 1024px) {
+      .sidebar {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        height: 100vh;
+        z-index: 9999;
+        transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow-y: auto;
+      }
+      .sidebar.mobile-open {
+        left: 0;
+      }
+      .mobile-sidebar-toggle {
+        display: flex;
+      }
+      .sidebar-brand img {
+        height: 140px !important;
+      }
+    }
+
+    /* Mobile: header and content adjustments */
+    @media (max-width: 768px) {
+      .top-header {
+        padding: 0 1rem !important;
+        height: 70px !important;
+        flex-wrap: nowrap;
+      }
+      .mobile-sidebar-toggle {
+        order: 1;
+        margin-right: auto;
+      }
+      .header-actions {
+        order: 2;
+        margin-left: auto !important;
+        gap: 0.75rem;
+      }
+      .header-search {
+        display: none !important;
+      }
+      .header-greeting {
+        display: none !important;
+      }
+      #userEmailDisplay {
+        display: none;
+      }
+      /* Keep user name visible but hide email to save space */
+      .role-selector-wrap select {
+        padding: 0.4rem 0.5rem !important;
+        font-size: 0.8rem !important;
+      }
+      .dashboard-content {
+        padding: 1rem !important;
+      }
+      .table-section {
+        padding: 1rem;
+        border-radius: 12px;
+      }
+      .sidebar-brand img {
+        height: 60px !important;
+      }
+      .header-logo img {
+        height: 50px !important;
+      }
+    }
+
+    /* SPA VIEWS */
+    .dashboard-view {
+      display: none;
+      animation: fadeIn 0.4s ease forwards;
+    }
+    .dashboard-view.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="dashboard-body">
+
+  <!-- MOBILE SIDEBAR OVERLAY -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a href="index.html" class="sidebar-brand">
+      <img src="stackly_all_green.webp" alt="Stackly">
+    </a>
+    
+    <nav class="sidebar-nav">
+      <a href="#overview" class="nav-item active" data-target="view-overview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        <span>Overview</span>
+      </a>
+      <a href="#applications" class="nav-item" data-target="view-applications">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+        <span>My Applications</span>
+      </a>
+      <a href="#digilocker" class="nav-item" data-target="view-digilocker">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        <span>DigiLocker</span>
+      </a>
+      <a href="#payments" class="nav-item" data-target="view-payments">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+        <span>Payments & Taxes</span>
+      </a>
+      <a href="#settings" class="nav-item" data-target="view-settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+    
+    <div class="sidebar-footer" style="padding: 1.5rem; border-top: 1px solid var(--glass-border);">
+      <a href="index.html" class="sidebar-profile-btn" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; border-radius: 12px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); text-decoration: none; transition: all 0.3s ease;">
+        <div class="user-avatar" id="userAvatar" style="width: 38px; height: 38px; font-size: 0.9rem; flex-shrink: 0; background: linear-gradient(135deg, var(--primary), #3b82f6); color: white; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: 600;">AD</div>
+        <div style="display: flex; flex-direction: column; overflow: hidden; flex: 1;">
+          <div style="font-size: 0.9rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-main);" id="userName">
+            Aarav Desai
+          </div>
+          <div style="font-size: 0.75rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px;" id="userEmailDisplay">
+            dfgh@gmail.com
+          </div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2" style="flex-shrink: 0;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <main class="main-wrapper">
+    
+    <!-- TOP HEADER -->
+    <header class="top-header">
+      <!-- Mobile hamburger toggle -->
+      <button class="mobile-sidebar-toggle" id="sidebarToggle" aria-label="Open Navigation">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+
+      <div class="header-search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" placeholder="Search services, applications...">
+      </div>
+
+      <div class="header-actions" style="margin-left: auto;">
+        <button class="notification-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          <div class="notification-dot"></div>
+        </button>
+        <!-- Role Selector -->
+        <div class="role-selector-wrap" style="position: relative;">
+          <select id="roleSelector" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 99px; padding: 0.5rem 1rem; color: var(--text-main); font-family: var(--font-body); font-size: 0.85rem; outline: none; cursor: pointer; transition: var(--transition);">
+            <option value="citizen" style="color: #000;">Citizen</option>
+            <option value="business" style="color: #000;">Business</option>
+            <option value="official" style="color: #000;">Official</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD CONTENT -->
+    <div class="dashboard-content">
+      
+      <!-- VIEW: OVERVIEW -->
+      <div id="view-overview" class="dashboard-view active">
+        <div class="welcome-banner" data-anim="fade-up">
+        <div>
+          <h1 id="welcomeTitle">Welcome back, Aarav</h1>
+          <p id="welcomeDesc">Here is an overview of your civic profile and active applications.</p>
+        </div>
+        <a href="404.html" class="btn-new-app">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          New Application
+        </a>
+      </div>
+
+      <!-- KPI CARDS -->
+      <div class="kpi-grid">
+        <div class="kpi-card" data-anim="fade-up" data-delay="100">
+          <div class="kpi-icon blue">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          </div>
+          <div class="kpi-info">
+            <h3 id="kpi1-num">3</h3>
+            <span id="kpi1-label">Active Applications</span>
+          </div>
+        </div>
+        
+        <div class="kpi-card" data-anim="fade-up" data-delay="200">
+          <div class="kpi-icon orange">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          </div>
+          <div class="kpi-info">
+            <h3 id="kpi2-num">1</h3>
+            <span id="kpi2-label">Action Required</span>
+          </div>
+        </div>
+
+        <div class="kpi-card" data-anim="fade-up" data-delay="300">
+          <div class="kpi-icon green">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          </div>
+          <div class="kpi-info">
+            <h3 id="kpi3-num">12</h3>
+            <span id="kpi3-label">Secure Documents</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DATA TABLE -->
+      <div class="table-section" data-anim="fade-up" data-delay="400">
+        <div class="table-header">
+          <h2>Recent Activity</h2>
+          <a href="404.html" class="action-link">View All &rarr;</a>
+        </div>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>App ID</th>
+                <th>Service Name</th>
+                <th>Date Submitted</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="activityTable">
+              <tr>
+                <td>#APP-2026-8941</td>
+                <td>Passport Renewal (Tatkal)</td>
+                <td>Oct 12, 2026</td>
+                <td><span class="status-badge status-pending">In Progress</span></td>
+                <td><a href="404.html" class="action-link">Track</a></td>
+              </tr>
+              <tr>
+                <td>#TAX-2026-1102</td>
+                <td>Property Tax Payment (FY25)</td>
+                <td>Sep 28, 2026</td>
+                <td><span class="status-badge status-approved">Completed</span></td>
+                <td><a href="404.html" class="action-link">Receipt</a></td>
+              </tr>
+              <tr>
+                <td>#LIC-2026-4409</td>
+                <td>Driving License Address Update</td>
+                <td>Sep 15, 2026</td>
+                <td><span class="status-badge status-review">Under Review</span></td>
+                <td><a href="404.html" class="action-link">View</a></td>
+              </tr>
+              <tr>
+                <td>#EDU-2026-0052</td>
+                <td>University Scholarship Grant</td>
+                <td>Aug 02, 2026</td>
+                <td><span class="status-badge status-approved">Approved</span></td>
+                <td><a href="404.html" class="action-link">Details</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      </div> <!-- END VIEW: OVERVIEW -->
+
+      <!-- VIEW: APPLICATIONS -->
+      <div id="view-applications" class="dashboard-view">
+        <div class="welcome-banner">
+          <div>
+            <h1>My Applications</h1>
+            <p>Track, manage, and submit new applications.</p>
+          </div>
+          <a href="404.html" class="btn-new-app">New Application</a>
+        </div>
+        <div class="table-section">
+          <div class="table-header">
+            <h2>All Applications</h2>
+            <div class="header-search" style="width: 250px;">
+              <input type="text" placeholder="Search applications...">
+            </div>
+          </div>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>App ID</th>
+                  <th>Service Name</th>
+                  <th>Date Submitted</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="appViewTable">
+                <tr>
+                  <td>#APP-2026-8941</td>
+                  <td>Passport Renewal (Tatkal)</td>
+                  <td>Oct 12, 2026</td>
+                  <td><span class="status-badge status-pending">In Progress</span></td>
+                  <td><a href="404.html" class="action-link">Track</a></td>
+                </tr>
+                <tr>
+                  <td>#LIC-2026-4409</td>
+                  <td>Driving License Address Update</td>
+                  <td>Sep 15, 2026</td>
+                  <td><span class="status-badge status-review">Under Review</span></td>
+                  <td><a href="404.html" class="action-link">View</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div> <!-- END VIEW: APPLICATIONS -->
+
+      <!-- VIEW: DIGILOCKER -->
+      <div id="view-digilocker" class="dashboard-view">
+        <div class="welcome-banner">
+          <div>
+            <h1>DigiLocker</h1>
+            <p>Your secure digital document vault.</p>
+          </div>
+          <a href="404.html" class="btn-new-app">Upload Document</a>
+        </div>
+        <div class="kpi-grid" id="digilockerGrid">
+          <div class="kpi-card" style="flex-direction: column; align-items: flex-start;">
+            <h3 style="margin-bottom: 0.5rem; font-size: 1.2rem;">Aadhaar Card</h3>
+            <span class="status-badge status-approved" style="margin-bottom: 1rem;">Verified</span>
+            <div style="display:flex; gap:1rem;"><a href="404.html" class="action-link">View</a> <a href="404.html" class="action-link">Share</a></div>
+          </div>
+          <div class="kpi-card" style="flex-direction: column; align-items: flex-start;">
+            <h3 style="margin-bottom: 0.5rem; font-size: 1.2rem;">Driving License</h3>
+            <span class="status-badge status-approved" style="margin-bottom: 1rem;">Verified</span>
+            <div style="display:flex; gap:1rem;"><a href="404.html" class="action-link">View</a> <a href="404.html" class="action-link">Share</a></div>
+          </div>
+          <div class="kpi-card" style="flex-direction: column; align-items: flex-start;">
+            <h3 style="margin-bottom: 0.5rem; font-size: 1.2rem;">PAN Card</h3>
+            <span class="status-badge status-approved" style="margin-bottom: 1rem;">Verified</span>
+            <div style="display:flex; gap:1rem;"><a href="404.html" class="action-link">View</a> <a href="404.html" class="action-link">Share</a></div>
+          </div>
+        </div>
+      </div> <!-- END VIEW: DIGILOCKER -->
+
+      <!-- VIEW: PAYMENTS -->
+      <div id="view-payments" class="dashboard-view">
+        <div class="welcome-banner">
+          <div>
+            <h1>Payments & Taxes</h1>
+            <p>Manage your transactions, tax filings, and pending dues.</p>
+          </div>
+          <a href="404.html" class="btn-new-app">Make Payment</a>
+        </div>
+        <div class="table-section">
+          <div class="table-header">
+            <h2>Recent Transactions</h2>
+          </div>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Txn ID</th>
+                  <th>Description</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="paymentsTable">
+                <tr>
+                  <td>#TXN-99120</td>
+                  <td>Property Tax (FY25)</td>
+                  <td>Sep 28, 2026</td>
+                  <td>₹12,450</td>
+                  <td><span class="status-badge status-approved">Success</span></td>
+                </tr>
+                <tr>
+                  <td>#TXN-88102</td>
+                  <td>Passport Processing Fee</td>
+                  <td>Oct 12, 2026</td>
+                  <td>₹1,500</td>
+                  <td><span class="status-badge status-approved">Success</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div> <!-- END VIEW: PAYMENTS -->
+
+      <!-- VIEW: SETTINGS -->
+      <div id="view-settings" class="dashboard-view">
+        <div class="welcome-banner">
+          <div>
+            <h1>Account Settings</h1>
+            <p>Update your profile, security, and preferences.</p>
+          </div>
+        </div>
+        <div class="table-section" style="max-width: 600px;">
+          <h2 style="margin-bottom: 1.5rem;">Profile Information</h2>
+          <div style="margin-bottom: 1.5rem;">
+            <label style="display:block; margin-bottom: 0.5rem; color: var(--text-secondary);">Email Address</label>
+            <input type="email" id="settingsEmail" value="aarav.desai@example.com" style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color: white;" disabled>
+          </div>
+          <div style="margin-bottom: 1.5rem;">
+            <label style="display:block; margin-bottom: 0.5rem; color: var(--text-secondary);">Phone Number</label>
+            <input type="text" id="settingsPhone" value="+91 98765 43210" style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color: white;" disabled>
+          </div>
+          <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <a href="404.html" class="btn-new-app">Change Password</a>
+            <a href="404.html" class="btn-new-app" style="background: rgba(255,255,255,0.1);">Enable 2FA</a>
+          </div>
+        </div>
+      </div> <!-- END VIEW: SETTINGS -->
+
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="js/dashboard-roles.js"></script>
+  <script src="js/dashboard-tabs.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Dynamic greeting based on time of day
+      const hour = new Date().getHours();
+      const greetingEl = document.getElementById('greetingText');
+      const emojiEl = document.getElementById('greetingEmoji');
+      if (greetingEl && emojiEl) {
+        if (hour < 12) {
+          greetingEl.textContent = 'Good Morning';
+          emojiEl.textContent = '☀️';
+        } else if (hour < 17) {
+          greetingEl.textContent = 'Good Afternoon';
+          emojiEl.textContent = '🌤️';
+        } else {
+          greetingEl.textContent = 'Good Evening';
+          emojiEl.textContent = '🌙';
+        }
+      }
+
+      // Staggered entrance for dashboard elements
+      const elements = document.querySelectorAll('[data-anim="fade-up"]');
+      if (typeof gsap !== 'undefined') {
+        elements.forEach(el => {
+          const delay = el.getAttribute('data-delay') ? parseInt(el.getAttribute('data-delay')) / 1000 : 0;
+          gsap.fromTo(el, 
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, duration: 0.6, delay: delay + 0.2, ease: "power2.out" }
+          );
+        });
+      } else {
+        // Fallback: just show elements immediately if GSAP isn't available
+        elements.forEach(el => {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        });
+      }
+
+      // Mobile Sidebar Toggle
+      const sidebarToggle = document.getElementById('sidebarToggle');
+      const sidebar = document.querySelector('.sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+
+      function openSidebar() {
+        sidebar.classList.add('mobile-open');
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeSidebar() {
+        sidebar.classList.remove('mobile-open');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      if (sidebarToggle) {
+        sidebarToggle.addEventListener('click', openSidebar);
+      }
+      if (overlay) {
+        overlay.addEventListener('click', closeSidebar);
+      }
+      // Close sidebar when a nav link is clicked
+      document.querySelectorAll('.sidebar .nav-item').forEach(item => {
+        item.addEventListener('click', () => {
+          closeSidebar();
+        });
+      });
+    });
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>

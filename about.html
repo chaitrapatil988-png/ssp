@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Stackly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-hero {
+      padding: 10rem 5% 6rem;
+      text-align: center;
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.9), rgba(2, 6, 23, 0.95)), url('images/page_header_bg.webp');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .page-hero h1 { font-size: 3.5rem; margin-bottom: 1.5rem; }
+    .page-hero p { font-size: 1.2rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto; line-height: 1.6; }
+    
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      padding: 5rem 0;
+    }
+    @media (max-width: 768px) {
+      .about-content { grid-template-columns: 1fr; }
+    }
+
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.35;
+      pointer-events: none;
+      filter: blur(18px);
+      z-index: 0;
+    }
+    .hero-shape-1 { width: 120px; height: 120px; background: rgba(79, 70, 229, 0.35); top: 18%; left: 6%; }
+    .hero-shape-2 { width: 90px; height: 90px; background: rgba(16, 185, 129, 0.35); top: 26%; right: 12%; }
+    .hero-shape-3 { width: 140px; height: 140px; background: rgba(59, 130, 246, 0.28); bottom: 12%; left: 50%; }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 4rem;
+      padding-bottom: 5rem;
+    }
+    @media (max-width: 992px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 576px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+    .stat-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      padding: 2.25rem 1.5rem;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(99, 102, 241, 0.15);
+    }
+    .stat-card h3 {
+      font-size: 3rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+      font-family: var(--font-display);
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+    .stat-card p { color: var(--text-secondary); font-weight: 500; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner container">
+      <a href="index.html" class="nav-logo" aria-label="Stackly Home">
+        <img src="stackly_all_green.webp" alt="Stackly Logo" style="height: 32px; width: auto; border-radius: 4px;">
+      </a>
+      <ul class="nav-menu" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="track.html">Track Application</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="tel:+919442212345" class="nav-phone">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 15v1.92z"/>
+        </svg>
+        <div class="nav-phone-text">
+          <span>Citizen Helpline</span>
+          <strong>+91 94422 12345</strong>
+        </div>
+      </a>
+      <div class="nav-login-btn-wrap">
+        <a href="login.html" class="nav-login-btn transparent" >Sign In</a>
+        <a href="register.html" class="nav-login-btn primary" >Create Account</a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle mobile menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="mobile-menu-inner">
+      <div class="mobile-menu-header">
+        <a href="index.html" class="nav-logo">
+          <img src="stackly_all_green.webp" alt="Stackly Logo" style="height: 70px; width: auto; border-radius: 4px;">
+        </a>
+        <button class="mobile-menu-close" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="mobile-nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="track.html">Track Application</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="mobile-login-wrap">
+        <a href="login.html" class="mobile-login-btn">Sign In</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-hero" style="position: relative; overflow: hidden;">
+      <div class="floating-shape hero-shape-1"></div>
+      <div class="floating-shape hero-shape-2"></div>
+      <div class="floating-shape hero-shape-3"></div>
+      <div class="container" data-anim="fade-up" style="position: relative; z-index: 1;">
+        <div>
+          <h1>About <span class="text-gradient">Stackly</span></h1>
+          <p>Bridging the gap between the government and the citizens through a unified, transparent, and highly accessible digital ecosystem.<br><br><span style="font-size: 1rem; opacity: 0.9;">Our mission is to empower every individual by streamlining access to essential public services. We believe that interacting with the government should be as simple and intuitive as using your favorite app, which is why we have built a secure, world-class platform to handle everything from identity management to tax filing and welfare distribution.</span></p>
+        </div>
+        <div class="page-hero-image-wrap">
+          <img src="images/digital_literacy.webp" alt="About Stackly Illustration" class="page-hero-image">
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="about-content" data-anim="fade-up">
+        <div>
+          <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Our <span class="text-gradient">Mission</span></h2>
+          <p style="color: var(--text-secondary); font-size: 1.1rem; line-height: 1.7; margin-bottom: 1.5rem;">
+            Stackly was established with a singular goal: to digitize and unify all government services into a single, intuitive platform. We believe that accessing public services should not involve long queues, endless paperwork, or confusing department silos.
+          </p>
+          <p style="color: var(--text-secondary); font-size: 1.1rem; line-height: 1.7;">
+            By leveraging cutting-edge cloud infrastructure and robust security protocols, we ensure that every citizen, from bustling cities to remote villages, has equitable access to the services they deserve.
+          </p>
+        </div>
+        <div class="about-spotlights" data-anim="fade-up" data-delay="100">
+          <div class="spotlight-card">
+            <h3>Trusted by Government</h3>
+            <p>More than 50 agencies rely on Stackly to manage citizen workflows securely and reliably.</p>
+          </div>
+          <div class="spotlight-card">
+            <h3>Citizen-First Design</h3>
+            <p>Every flow is built for accessibility, simplicity, and low-bandwidth connectivity.</p>
+          </div>
+          <div class="spotlight-card">
+            <h3>Future-Ready Platform</h3>
+            <p>AI-assisted approvals, predictive notifications, and modular integrations keep us ahead.</p>
+          </div>
+          <div class="spotlight-card">
+            <h3>Secure & Encrypted</h3>
+            <p>State-of-the-art encryption standards ensure citizen data is kept private and fully secure.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-grid" data-anim="fade-left" data-delay="200">
+        <div class="feature-card">
+          <h3>Digital Citizen ID</h3>
+          <p>One verified identity that works across all services, reducing repeated document uploads.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Unified Application Hub</h3>
+          <p>Track all requests from one dashboard, with automatic reminders and document checks.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Smart Verification</h3>
+          <p>AI-guided forms and automatic compliance checks speed up approvals and reduce errors.</p>
+        </div>
+      </div>
+
+      <section class="container" style="padding: 3rem 0 0;">
+        <div class="section-header" data-anim="fade-up" data-delay="300">
+          <h2>Why <span class="text-gradient">Stackly?</span></h2>
+          <p>We make government services faster, fairer, and easier for every citizen.</p>
+        </div>
+        <div class="about-spotlights" data-anim="fade-up" data-delay="350">
+          <div class="spotlight-card">
+            <h3>Rapid approvals</h3>
+            <p>Standard requests move through the system in hours instead of days, with clear progress updates.</p>
+          </div>
+          <div class="spotlight-card">
+            <h3>Trust & transparency</h3>
+            <p>Every action is logged and visible, so citizens know exactly where their application stands.</p>
+          </div>
+          <div class="spotlight-card">
+            <h3>Accessible everywhere</h3>
+            <p>Optimized for mobile, low-bandwidth networks, and multilingual use across India.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="container" style="padding: 3rem 0 0;">
+        <div class="section-header" data-anim="fade-up" data-delay="300">
+          <h2>Innovation <span class="text-gradient">At Work</span></h2>
+          <p>We combine emerging technology with human-centered design to build services that work for every citizen.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 2.5rem;" data-anim="fade-up" data-delay="350">
+          <div class="spotlight-card">
+            <h3>AI-Powered Routing</h3>
+            <p>Requests are automatically routed to the right department, reducing wait times and manual steps.</p>
+          </div>
+          <div class="spotlight-card">
+            <h3>Inclusive Access</h3>
+            <p>Interfaces that support multiple languages, low-bandwidth devices, and assistive technologies.</p>
+          </div>
+          <div class="spotlight-card">
+            <h3>Partner Ecosystem</h3>
+            <p>Collaborating with banks, utilities, and public authorities to enable seamless end-to-end service delivery.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="container" style="padding: 3rem 0 0;">
+        <div class="section-header" data-anim="fade-up" data-delay="400">
+          <h2>Core <span class="text-gradient">Values</span></h2>
+          <p>Our guiding principles ensure every citizen experience is secure, simple, and inclusive.</p>
+        </div>
+        <div class="about-spotlights" data-anim="fade-up" data-delay="350">
+          <div class="spotlight-card">
+            <h3>Transparency</h3>
+            <p>Real-time application updates and clear service timelines eliminate uncertainty.</p>
+          </div>
+          <div class="spotlight-card">
+            <h3>Accessibility</h3>
+            <p>Designed for every citizen, with inclusive tools, vernacular support, and easy navigation.</p>
+          </div>
+          <div class="spotlight-card">
+            <h3>Security</h3>
+            <p>Certified security architecture and strict privacy controls protect your personal data.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="stats-grid" data-anim="fade-scale" data-delay="400">
+        <div class="stat-card">
+          <h3>200M+</h3>
+          <p>Citizens Registered</p>
+        </div>
+        <div class="stat-card">
+          <h3>1.5K</h3>
+          <p>Services Digitized</p>
+        </div>
+        <div class="stat-card">
+          <h3>5M+</h3>
+          <p>Applications Processed Monthly</p>
+        </div>
+        <div class="stat-card">
+          <h3>24/7</h3>
+          <p>Continuous Support</p>
+        </div>
+      </div>
+
+      <div class="about-media" data-anim="fade-scale" data-delay="400">
+        <div class="about-media-card">
+          <span>Stackly Tech Campus</span>
+          <p style="margin-bottom: 1rem;">Innovation hub powered by secure cloud infrastructure and collaboration with national digital agencies.</p>
+          <p style="color: var(--text-secondary); line-height: 1.7; font-size: 0.95rem; margin-bottom: 1rem;">
+            Located in our primary regional technology zones, the campus features state-of-the-art research laboratories focusing on blockchain identity, artificial intelligence verification models, and secure biometric authentication protocols.
+          </p>
+          <p style="color: var(--text-secondary); line-height: 1.7; font-size: 0.95rem;">
+            It serves as a collaborative incubator where public administrators, leading academic researchers, and digital engineering experts design next-generation governance modules to streamline public administrative pipelines.
+          </p>
+        </div>
+        <div class="about-media-image">
+          <img src="images/tech_campus.webp" alt="Stackly Tech Hub" />
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR HISTORY / TIMELINE SECTION -->
+    <section class="container" style="padding: 4rem 1.5rem; background: linear-gradient(180deg, transparent, rgba(79, 70, 229, 0.05), transparent);">
+      <div class="section-header text-center" data-anim="fade-up">
+        <h2>Our <span class="text-gradient">Journey</span></h2>
+        <p>A timeline of how Stackly transformed public service delivery.</p>
+      </div>
+      
+      <div style="max-width: 800px; margin: 3rem auto 0; position: relative; padding-left: 2rem;" data-anim="fade-up">
+        <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--glass-border); border-radius: 4px;"></div>
+        
+        <div style="position: relative; margin-bottom: 3rem;">
+          <div style="position: absolute; left: -2.35rem; top: 5px; width: 20px; height: 20px; background: var(--primary); border-radius: 50%; border: 4px solid var(--bg-dark);"></div>
+          <h3 style="color: var(--primary); margin-bottom: 0.5rem;">2023: The Foundation</h3>
+          <p style="color: var(--text-secondary); line-height: 1.6;">Stackly was officially launched as a pilot program in 5 states, initially integrating just 50 basic citizen services to test the unified platform concept.</p>
+        </div>
+        
+        <div style="position: relative; margin-bottom: 3rem;">
+          <div style="position: absolute; left: -2.35rem; top: 5px; width: 20px; height: 20px; background: var(--primary); border-radius: 50%; border: 4px solid var(--bg-dark);"></div>
+          <h3 style="color: var(--primary); margin-bottom: 0.5rem;">2024: Nationwide Rollout</h3>
+          <p style="color: var(--text-secondary); line-height: 1.6;">Following immense success, the platform expanded nationwide. Over 500+ services were digitized, and the mobile application was launched, bringing services to smartphones.</p>
+        </div>
+        
+        <div style="position: relative; margin-bottom: 3rem;">
+          <div style="position: absolute; left: -2.35rem; top: 5px; width: 20px; height: 20px; background: var(--primary); border-radius: 50%; border: 4px solid var(--bg-dark);"></div>
+          <h3 style="color: var(--primary); margin-bottom: 0.5rem;">2025: API & Integration Era</h3>
+          <p style="color: var(--text-secondary); line-height: 1.6;">Integration with major banking networks, DigiLocker, and UIDAI made the portal entirely paperless. Approvals that took weeks were reduced to hours.</p>
+        </div>
+        
+        <div style="position: relative;">
+          <div style="position: absolute; left: -2.35rem; top: 5px; width: 20px; height: 20px; background: var(--primary); border-radius: 50%; border: 4px solid var(--bg-dark); box-shadow: 0 0 10px var(--primary);"></div>
+          <h3 style="color: var(--text-main); margin-bottom: 0.5rem;">2026: AI-Driven Future</h3>
+          <p style="color: var(--text-secondary); line-height: 1.6;">Implementing smart AI routing to automatically verify documents and instantly approve standard applications. Reaching the milestone of 1.5K services.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERSHIP SECTION -->
+    <section class="container" style="padding: 4rem 1.5rem 8rem;">
+      <div class="section-header text-center" data-anim="fade-up">
+        <h2>Leadership & <span class="text-gradient">Governance</span></h2>
+        <p>Meet the visionary board steering the digital transformation.</p>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 3rem;" data-anim="fade-up">
+        
+        <div class="glass-panel" style="padding: 2rem; text-align: center; border-radius: 16px;">
+          <div style="width: 100px; height: 100px; background: rgba(255,255,255,0.1); border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 2.5rem;">👨‍💼</div>
+          <h3 style="margin-bottom: 0.25rem;">Dr. Anil Kapoor</h3>
+          <p style="color: var(--primary); font-size: 0.9rem; margin-bottom: 1rem; font-weight: 500;">Chief Executive Officer</p>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">Former Secretary of IT, leading the strategic vision of nationwide digital infrastructure.</p>
+        </div>
+        
+        <div class="glass-panel" style="padding: 2rem; text-align: center; border-radius: 16px;">
+          <div style="width: 100px; height: 100px; background: rgba(255,255,255,0.1); border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 2.5rem;">👩‍💻</div>
+          <h3 style="margin-bottom: 0.25rem;">Sunita Sharma</h3>
+          <p style="color: var(--primary); font-size: 0.9rem; margin-bottom: 1rem; font-weight: 500;">Chief Technology Officer</p>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">Cloud architecture expert ensuring zero-downtime and bank-grade security across the platform.</p>
+        </div>
+        
+        <div class="glass-panel" style="padding: 2rem; text-align: center; border-radius: 16px;">
+          <div style="width: 100px; height: 100px; background: rgba(255,255,255,0.1); border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 2.5rem;">👨‍⚖️</div>
+          <h3 style="margin-bottom: 0.25rem;">Rajesh Iyer</h3>
+          <p style="color: var(--primary); font-size: 0.9rem; margin-bottom: 1rem; font-weight: 500;">Head of Policy & Compliance</p>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">Overseeing data privacy laws, regulatory compliance, and inter-departmental policies.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="container" style="padding: 5rem 2rem; background: rgba(79, 70, 229, 0.08); border-radius: 32px; margin: 0 auto 4rem; border: 1px solid rgba(255,255,255,0.05); box-shadow: var(--glass-shadow); position: relative; overflow: hidden; backdrop-filter: blur(10px);">
+      <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 300px; height: 300px; background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%); filter: blur(30px); pointer-events: none; z-index: 0;"></div>
+      
+      <div style="text-align: center; max-width: 800px; margin: 0 auto; position: relative; z-index: 1;" data-anim="fade-up">
+        <span style="display: inline-block; margin-bottom: 1rem; color: var(--primary); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; font-size: 0.9rem;">Ready to get started?</span>
+        <h2 style="font-size: 2.5rem; margin-bottom: 1.25rem; font-weight: 800; color: white; line-height: 1.3;">Join millions of citizens using Stackly to simplify public services.</h2>
+        <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2.5rem; font-size: 1.1rem;">Create your account today, discover services customized for you, and track every application in one place.</p>
+        
+        <div style="display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap;">
+          <a href="404.html" class="btn-primary" style="padding: 1rem 2.25rem; font-weight: 700; border-radius: 50px; text-decoration: none; display: inline-block; font-size: 1rem;">Create Account</a>
+          <a href="404.html" class="btn-secondary" style="padding: 1rem 2.25rem; font-weight: 700; border-radius: 50px; text-decoration: none; display: inline-block; font-size: 1rem; border: 1px solid rgba(255,255,255,0.25); background: transparent; color: white;">Contact Support</a>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <img src="stackly_all_green.webp" alt="Stackly Logo" style="height: 100px; width: auto; border-radius: 4px;">
+          </a>
+          <p class="footer-desc">Empowering citizens through transparent, accessible, and digital government services.</p>
+          <div class="footer-social">
+            <a href="404.html" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="404.html" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+            <a href="404.html" aria-label="Twitter (X)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16zM4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg></a>
+            <a href="404.html" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="track.html">Track Application</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="404.html">Help Center</a></li>
+            <li><a href="404.html">Community Forum</a></li>
+            <li><a href="404.html">Report an Issue</a></li>
+            <li><a href="404.html">Live Chat</a></li>
+            <li><a href="404.html">FAQs</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>Email: <a href="mailto:support@stackly.gov" style="color: inherit; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">support@stackly.gov</a></p>
+          <p>Helpline: <a href="tel:+919442212345" style="color: inherit; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">+91 94422 12345</a></p>
+          <p>Address: MMR Complex, Chinna Thirupathi, near Chinna Muniyappan Kovil, Salem, Tamil Nadu 636008</p>
+          <p>Mon - Fri, 9:00 AM to 6:00 PM</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="404.html">Privacy Policy</a>
+          <a href="404.html">Terms of Use</a>
+          <a href="404.html">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

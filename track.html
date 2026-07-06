@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Application | Stackly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-hero {
+      padding: 10rem 5% 6rem;
+      text-align: center;
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.9), rgba(2, 6, 23, 0.95)), url('images/page_header_bg.webp');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .page-hero h1 { font-size: 3.5rem; margin-bottom: 1.5rem; }
+    .page-hero p { font-size: 1.2rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto; line-height: 1.6; }
+    
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.35;
+      pointer-events: none;
+      filter: blur(18px);
+      z-index: 0;
+    }
+    .hero-shape-1 { width: 120px; height: 120px; background: rgba(79, 70, 229, 0.35); top: 18%; left: 6%; }
+    .hero-shape-2 { width: 90px; height: 90px; background: rgba(16, 185, 129, 0.35); top: 26%; right: 12%; }
+    .hero-shape-3 { width: 140px; height: 140px; background: rgba(59, 130, 246, 0.28); bottom: 12%; left: 50%; }
+    
+    .tracker-container {
+      max-width: 800px;
+      margin: 4rem auto 8rem;
+      padding: 0 1.5rem;
+    }
+
+    .tracker-box {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      padding: 3rem;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .track-input-group {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .track-input-group input {
+      flex: 1;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--glass-border);
+      padding: 1.2rem 1.5rem;
+      border-radius: 16px;
+      color: white;
+      font-size: 1.1rem;
+      outline: none;
+      transition: var(--transition);
+    }
+    .track-input-group input:focus { border-color: var(--primary); }
+    
+    .btn-track {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0 2.5rem;
+      border-radius: 16px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-track:hover { background: var(--primary-hover); transform: translateX(2px); }
+
+    .result-area {
+      display: none;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 3rem;
+    }
+
+    .result-area.active { display: block; }
+
+    /* Timeline Styles */
+    .tracking-timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .tracking-timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(255,255,255,0.1);
+    }
+    .timeline-step {
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+    .timeline-step::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg-darker);
+      border: 2px solid var(--text-secondary);
+      z-index: 2;
+    }
+    .timeline-step.completed::before { background: var(--primary); border-color: var(--primary); }
+    .timeline-step.active::before { background: var(--bg-darker); border-color: var(--primary); box-shadow: 0 0 0 4px rgba(79, 70, 229,0.2); }
+    
+    .timeline-step.completed::after {
+      content: '';
+      position: absolute;
+      left: -1.55rem;
+      top: 20px;
+      width: 2px;
+      height: 100%;
+      background: var(--primary);
+      z-index: 1;
+    }
+
+    .timeline-step h3 { font-size: 1.1rem; margin-bottom: 0.25rem; color: var(--text-main); }
+    .timeline-step.completed h3 { color: var(--primary); }
+    .timeline-step p { color: var(--text-secondary); font-size: 0.9rem; }
+    .timeline-date { font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-top: 0.25rem; display: block; }
+
+    @media (max-width: 768px) {
+      .page-hero { padding: 7rem 1rem 3rem; }
+      .page-hero h1 { font-size: 2rem; }
+      .page-hero p { font-size: 1rem; }
+      .track-input-group { flex-direction: column; }
+      .btn-track { width: 100%; padding: 1rem; border-radius: 12px; text-align: center; }
+      .tracker-box { padding: 1.5rem; border-radius: 16px; }
+      .tracker-container { margin: 2rem auto 4rem; padding: 0 1rem; }
+    }
+    @media (max-width: 480px) {
+      .page-hero h1 { font-size: 1.6rem; }
+      .track-input-group input { font-size: 0.95rem; padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner container">
+      <a href="index.html" class="nav-logo" aria-label="Stackly Home">
+        <img src="stackly_all_green.webp" alt="Stackly Logo" style="height: 32px; width: auto; border-radius: 4px;">
+      </a>
+      <ul class="nav-menu" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="track.html" class="active">Track Application</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="tel:+919442212345" class="nav-phone">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 15v1.72z"/>
+        </svg>
+        <div class="nav-phone-text">
+          <span>Citizen Helpline</span>
+          <strong>+91 94422 12345</strong>
+        </div>
+      </a>
+      <div class="nav-login-btn-wrap">
+        <a href="login.html" class="nav-login-btn transparent" >Sign In</a>
+        <a href="register.html" class="nav-login-btn primary" >Create Account</a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle mobile menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="mobile-menu-inner">
+      <div class="mobile-menu-header">
+        <a href="index.html" class="nav-logo">
+          <img src="stackly_all_green.webp" alt="Stackly Logo" style="height: 70px; width: auto; border-radius: 4px;">
+        </a>
+        <button class="mobile-menu-close" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="mobile-nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="track.html" class="active">Track Application</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="mobile-login-wrap">
+        <a href="login.html" class="mobile-login-btn">Sign In</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-hero" style="position: relative; overflow: hidden;">
+      <div class="floating-shape hero-shape-1"></div>
+      <div class="floating-shape hero-shape-2"></div>
+      <div class="floating-shape hero-shape-3"></div>
+      <div class="container" data-anim="fade-up" style="position: relative; z-index: 1;">
+        <div>
+          <h1>Track <span class="text-gradient">Application</span></h1>
+          <p>Enter your 12-digit Application ID or Reference Number below to check the real-time status of your request.<br><br><span style="font-size: 1rem; opacity: 0.9;">Stay informed at every step of the process with instant updates on document verification, processing stages, and final approvals. Our unified tracking system ensures you always know exactly where your application stands.</span></p>
+        </div>
+        <div class="page-hero-image-wrap">
+          <img src="images/project1.webp" alt="Track Application Illustration" class="page-hero-image">
+        </div>
+      </div>
+    </section>
+
+    <section class="tracker-container" data-delay="200">
+      <div class="tracker-box">
+        <form class="track-input-group" onsubmit="event.preventDefault(); showResult();">
+          <input type="text" placeholder="e.g. APP-2026-9931-XYZ" required>
+          <button type="submit" class="btn-track">Track Now</button>
+        </form>
+
+        <div class="tracking-summary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+          <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 1rem 1.25rem; border-radius: 18px; text-align: center;">
+            <strong style="display: block; font-size: 1.5rem; color: var(--primary);">4</strong>
+            <span style="color: var(--text-secondary); font-size: 0.9rem;">Steps to completion</span>
+          </div>
+          <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 1rem 1.25rem; border-radius: 18px; text-align: center;">
+            <strong style="display: block; font-size: 1.5rem; color: #34d399;">98%</strong>
+            <span style="color: var(--text-secondary); font-size: 0.9rem;">Documents verified</span>
+          </div>
+          <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 1rem 1.25rem; border-radius: 18px; text-align: center;">
+            <strong style="display: block; font-size: 1.5rem; color: var(--accent);">2 days</strong>
+            <span style="color: var(--text-secondary); font-size: 0.9rem;">Estimated approval</span>
+          </div>
+        </div>
+
+        <div class="result-area" id="result-area">
+          <h2 style="margin-bottom: 0.5rem; font-size: 1.5rem;">Application Status</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 2.5rem;">Tracking ID: <strong style="color: white;">APP-2026-9931-XYZ</strong> | Service: <strong>Driving License Renewal</strong></p>
+          
+          <div class="tracking-timeline">
+            <div class="timeline-step completed">
+              <h3>Application Submitted</h3>
+              <p>Your application and documents were received successfully.</p>
+              <span class="timeline-date">Oct 10, 2026 - 10:45 AM</span>
+            </div>
+            
+            <div class="timeline-step completed">
+              <h3>Document Verification</h3>
+              <p>All uploaded identity and address proofs have been verified by the department.</p>
+              <span class="timeline-date">Oct 12, 2026 - 02:30 PM</span>
+            </div>
+            
+            <div class="timeline-step active">
+              <h3>Under Processing</h3>
+              <p>Your application is currently being processed by the regional RTO officer.</p>
+              <span class="timeline-date">Oct 14, 2026 - Pending</span>
+            </div>
+            
+            <div class="timeline-step">
+              <h3>Approval & Dispatch</h3>
+              <p>Final approval and dispatch of the physical document via speed post.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO TRACK SECTION -->
+    <section class="container" style="padding: 4rem 1.5rem; border-top: 1px solid var(--glass-border);">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 4rem; align-items: center;" data-anim="fade-up">
+        
+        <!-- Content Side -->
+        <div>
+          <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">How to <span class="text-gradient">Track Your Application?</span></h2>
+          <p style="color: var(--text-secondary); font-size: 1.1rem; line-height: 1.7; margin-bottom: 2rem;">Stackly offers multiple ways to keep an eye on your government applications in real-time. Choose the method that is most convenient for you.</p>
+          
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 1.5rem;">
+            <li style="display: flex; gap: 1rem; align-items: flex-start;">
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: rgba(79, 70, 229, 0.1); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+              </div>
+              <div>
+                <h4 style="margin-bottom: 0.25rem;">Using Application ID</h4>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">Enter the unique 12-digit ID provided on your receipt directly into the search bar above.</p>
+              </div>
+            </li>
+            
+            <li style="display: flex; gap: 1rem; align-items: flex-start;">
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: rgba(79, 70, 229, 0.1); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <div>
+                <h4 style="margin-bottom: 0.25rem;">Email & SMS Alerts</h4>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">Subscribe to receive automatic push notifications and SMS alerts whenever your status changes.</p>
+              </div>
+            </li>
+            
+            <li style="display: flex; gap: 1rem; align-items: flex-start;">
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: rgba(79, 70, 229, 0.1); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+              </div>
+              <div>
+                <h4 style="margin-bottom: 0.25rem;">Personal Dashboard</h4>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">Sign in to your Stackly account to view a comprehensive history of all your past and pending applications.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Image Side -->
+        <div style="border-radius: 24px; overflow: hidden; border: 1px solid var(--glass-border); position: relative;">
+          <img src="images/project1.webp" alt="Citizen tracking application on laptop" style="width: 100%; height: 100%; object-fit: cover;">
+          <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(0deg, rgba(0,0,0,0.8), transparent); padding: 2rem; color: white;">
+            <h4 style="color: white; margin-bottom: 0.5rem; font-size: 1.2rem;">Live Dashboard Tracking</h4>
+            <p style="font-size: 0.9rem; opacity: 0.9;">Real-time transparency powered by AI.</p>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- UNDERSTANDING STATUS SECTION -->
+    <section class="container" style="padding: 4rem 1.5rem;">
+      <div class="section-header text-center" data-anim="fade-up">
+        <h2>Understanding <span class="text-gradient">Your Status</span></h2>
+        <p>What do the different tracking stages mean?</p>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; max-width: 900px; margin-left: auto; margin-right: auto;" data-anim="fade-up">
+        
+        <div class="glass-panel" style="padding: 1.5rem; border-left: 4px solid var(--text-secondary); border-radius: 8px;">
+          <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">Submitted</h4>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">Your application is received by our servers but has not yet been assigned to an officer.</p>
+        </div>
+
+        <div class="glass-panel" style="padding: 1.5rem; border-left: 4px solid var(--secondary); border-radius: 8px;">
+          <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">Document Verification</h4>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">Officers are verifying your uploaded documents against official government databases.</p>
+        </div>
+
+        <div class="glass-panel" style="padding: 1.5rem; border-left: 4px solid var(--accent); border-radius: 8px;">
+          <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">Clarification Required</h4>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">The verifying officer has requested additional details or clearer files. You will receive an SMS alert to upload them.</p>
+        </div>
+
+        <div class="glass-panel" style="padding: 1.5rem; border-left: 4px solid #3b82f6; border-radius: 8px;">
+          <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">Under Processing</h4>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">The department is taking the necessary administrative actions (e.g., printing your ID, allocating subsidy funds).</p>
+        </div>
+
+        <div class="glass-panel" style="padding: 1.5rem; border-left: 4px solid #10b981; border-radius: 8px;">
+          <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">Approved & Completed</h4>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">Your request is complete. If a physical document is involved, it has been handed over to the postal service.</p>
+        </div>
+
+        <div class="glass-panel" style="padding: 1.5rem; border-left: 4px solid var(--danger); border-radius: 8px;">
+          <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">Rejected / Resubmission</h4>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">The application did not meet eligibility criteria or had major errors. You can review the officer's feedback and resubmit.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TRACKING TIPS SECTION -->
+    <section class="container" style="padding: 4rem 1.5rem; background: linear-gradient(180deg, rgba(79, 70, 229, 0.02), transparent);">
+      <div class="section-header text-center" data-anim="fade-up">
+        <h2>Tracking <span class="text-gradient">Tips</span></h2>
+        <p>Small steps that make your application tracking faster and more reliable.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 3rem;" data-anim="fade-up" data-delay="100">
+        <div class="glass-panel" style="padding: 2rem; border-radius: 20px;">
+          <h4 style="margin-bottom: 0.75rem; color: var(--text-main);">Save your receipt</h4>
+          <p style="color: var(--text-secondary); line-height: 1.6;">Keep the application reference number handy in email or SMS so you can track instantly anytime.</p>
+        </div>
+        <div class="glass-panel" style="padding: 2rem; border-radius: 20px;">
+          <h4 style="margin-bottom: 0.75rem; color: var(--text-main);">Verify documents early</h4>
+          <p style="color: var(--text-secondary); line-height: 1.6;">Make sure all requested documents are uploaded correctly to avoid verification delays.</p>
+        </div>
+        <div class="glass-panel" style="padding: 2rem; border-radius: 20px;">
+          <h4 style="margin-bottom: 0.75rem; color: var(--text-main);">Opt into alerts</h4>
+          <p style="color: var(--text-secondary); line-height: 1.6;">Enable notifications to receive status updates by SMS and email without checking back manually.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCALATION GUIDE SECTION -->
+    <section class="container" style="padding: 4rem 1.5rem;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: stretch;" data-anim="fade-up">
+        <div class="glass-panel" style="padding: 2rem; border-radius: 24px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);">
+          <h2 style="font-size: 2rem; margin-bottom: 1rem;">How to escalate <span class="text-gradient">slow progress</span></h2>
+          <ol style="color: var(--text-secondary); line-height: 1.8; margin-left: 1.2rem;">
+            <li>Confirm your application is in the 'Under Processing' stage.</li>
+            <li>Check whether 15 business days have passed since the last update.</li>
+            <li>Visit your dashboard and select the 'Raise Escalation' option.</li>
+            <li>Provide any missing documents or clarification requested by the officer.</li>
+          </ol>
+        </div>
+        <div class="glass-panel" style="padding: 2rem; border-radius: 24px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);">
+          <h2 style="font-size: 2rem; margin-bottom: 1rem;">When to use <span class="text-gradient">support</span></h2>
+          <ul style="color: var(--text-secondary); line-height: 1.8; margin-left: 1.2rem; list-style: disc;">
+            <li>If your tracking code is not recognized.</li>
+            <li>If status has not updated for more than 10 business days.</li>
+            <li>If you receive a document rejection unexpectedly.</li>
+            <li>If you need a faster response for urgent services.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TROUBLESHOOTING SECTION -->
+    <section class="container" style="padding: 2rem 1.5rem 4rem;">
+      <div style="background: rgba(79, 70, 229, 0.05); border: 1px solid rgba(79, 70, 229, 0.2); border-radius: 24px; padding: 4rem 2rem; text-align: center; max-width: 900px; margin: 0 auto;" data-anim="fade-up">
+        <h2 style="margin-bottom: 1rem;">Having trouble tracking?</h2>
+        <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem; line-height: 1.6;">If you cannot find your Application ID, please check your registered email or SMS history. If your status has been stuck on 'Under Processing' for more than 15 days, you can raise an escalation ticket.</p>
+        <div style="display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap;">
+          <a href="404.html" class="btn-primary" style="text-decoration: none; display: inline-block; width: 220px; text-align: center; padding: 1rem 0; font-weight: 600; border-radius: 50px;">Contact Support</a>
+          <a href="404.html" class="btn-secondary" style="text-decoration: none; display: inline-block; width: 220px; text-align: center; padding: 1rem 0; font-weight: 600; border-radius: 50px; border: 1px solid rgba(255,255,255,0.25); background: transparent; color: white;">Login to Dashboard</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="padding: 5rem 2rem; background: rgba(15, 23, 42, 0.9); border-radius: 32px; margin: 0 auto 4rem; border: 1px solid rgba(255,255,255,0.05); box-shadow: var(--glass-shadow); position: relative; overflow: hidden; backdrop-filter: blur(10px);">
+      <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 300px; height: 300px; background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%); filter: blur(30px); pointer-events: none; z-index: 0;"></div>
+      
+      <div style="text-align: center; max-width: 800px; margin: 0 auto; position: relative; z-index: 1;" data-anim="fade-up">
+        <span style="display: inline-block; margin-bottom: 1rem; color: var(--primary); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; font-size: 0.9rem;">Keep track of every step</span>
+        <h2 style="font-size: 2.5rem; margin-bottom: 1.25rem; font-weight: 800; color: white; line-height: 1.3;">Stay informed with alerts and updates</h2>
+        <p style="color: rgba(255,255,255,0.75); line-height: 1.8; margin-bottom: 2.5rem; font-size: 1.1rem;">Enable email and SMS alerts to receive instant status changes, document requests, and final approvals directly on your phone.</p>
+        
+        <div style="display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap;">
+          <a href="404.html" class="btn-primary" style="text-decoration: none; display: inline-block; width: 220px; text-align: center; padding: 1rem 0; font-weight: 600; border-radius: 50px;">Check Status</a>
+          <a href="404.html" class="btn-secondary" style="text-decoration: none; display: inline-block; width: 220px; text-align: center; padding: 1rem 0; font-weight: 600; border-radius: 50px; border: 1px solid rgba(255,255,255,0.25); background: transparent; color: white;">Contact Support</a>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <img src="stackly_all_green.webp" alt="Stackly Logo" style="height: 100px; width: auto; border-radius: 4px;">
+          </a>
+          <p class="footer-desc">Empowering citizens through transparent, accessible, and digital government services.</p>
+          <div class="footer-social">
+            <a href="404.html" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="404.html" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+            <a href="404.html" aria-label="Twitter (X)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16zM4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg></a>
+            <a href="404.html" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="track.html">Track Application</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="404.html">Help Center</a></li>
+            <li><a href="404.html">Community Forum</a></li>
+            <li><a href="404.html">Report an Issue</a></li>
+            <li><a href="404.html">Live Chat</a></li>
+            <li><a href="404.html">FAQs</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>Email: <a href="mailto:support@stackly.gov" style="color: inherit; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">support@stackly.gov</a></p>
+          <p>Helpline: <a href="tel:+919442212345" style="color: inherit; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">+91 94422 12345</a></p>
+          <p>Address: MMR Complex, Chinna Thirupathi, near Chinna Muniyappan Kovil, Salem, Tamil Nadu 636008</p>
+          <p>Mon - Fri, 9:00 AM to 6:00 PM</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="404.html">Privacy Policy</a>
+          <a href="404.html">Terms of Use</a>
+          <a href="404.html">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
